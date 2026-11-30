@@ -64,7 +64,7 @@ _[link to your Problem Hook Builder export]_
 - **Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):** RouteLogic
 - **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** market position lowers as the users don't understand how to use the product because its too complicated and lacking ease of use. Also the tool probably does what a user wants, but there's no easy way to find the functionality. This will lead to users abandoning RouteLogic for simpler options.
 - **Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:** the user probably has a bunch of workarounds that fit them and their workload.
-- **Problem hook, summarize the business risk and user pain into one urgent sentence.:** We are losing users due to the high complexity of the tool, this has translated over to a competitor creating a more streamlined tool.
+- **Problem hook, summarize the business risk and user pain into one urgent sentence.:** We are losing users due to the high complexity of the tool, this has translated over to a competitor creating a more streamlined tool and publicly attacking our reputation.
 - **Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:** We need to ensure that RouteLogic becomes easier to use otherwise we risk losing users to competitors and lowering our reputation on the market.
 
 ## Cold-read your own hook
