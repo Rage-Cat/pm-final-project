@@ -8,7 +8,29 @@
 
 _Future direction, key milestones, and phased execution over time._
 
-_____
+**RouteLogic Velocity** · Team: 2 engineers + 1 designer + 1 CS lead · Persona: Diego, the frontline driver
+
+![RouteLogic Velocity roadmap](routelogic-velocity-roadmap.png)
+
+Interactive version: [routelogic-velocity-roadmap.html](routelogic-velocity-roadmap.html) (open it in a browser).
+
+### NOW: Pilot (4 weeks, 3 accounts)
+- **B1 One-Click Compliance Checklist** (Major Project): delivers the most for the frontline driver persona and is worth the higher effort.
+- **B6 Driver Alert Notifications** (Quick Win): solves problems from both personas.
+
+### NEXT: GA Release (weeks 5-8)
+- **B5 Step Progress Indicator** (Quick Win): value for the frontline driver at a small amount of effort.
+- **B7 Contextual AI ETA Display** (Fill-In): low effort but still useful, and builds on something we already spent time and money on.
+
+### LATER: Backlog
+- **B9 Compliance Audit Trail Export** (Fill-In): low effort but still useful.
+
+### Cut List
+- **B2 Smart Daily Report Auto-Fill:** too much effort for little value.
+- **B3 Shift Handoff Wizard:** too much effort for little value.
+- **B4 Mobile-First Coordinator Dashboard:** too much effort for little value.
+- **B8 Fleet Analytics Manager View:** our focus is on the frontline driver, and this does not help him at all.
+- **B10 In-App Coordinator Training:** for coordinators, and the persona is a driver.
 
 ## PRD snippets
 

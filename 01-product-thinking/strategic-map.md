@@ -19,3 +19,45 @@
 - **Write one feature that looks “correct” for the app but has zero strategic weight, you have no idea if it helps the company make money or whether a single user actually asked for it.:** smart bottle sync
 - **Compare V3 to your Step 1 baseline. What changed, and is the output objectively better, did the AI get smarter, or did your added PM knowledge (JTBD, effort/impact, retention) force it to be useful?:** Honestly I think that for the most part, adding more description is better but some points are also just exactly the same as V1 but with more words... which isn't always a good thing. A balance is important.
 - **Key takeaway: how does this prove the PM’s role is to think while the AI’s role is to execute?:** Critical thinking around a topic is still important, AI is a support to handle massive amounts of data but we still need to ask the right questions.
+
+----------
+
+# Strategic Map: RouteLogic "Velocity"
+
+*Built from the problem hook inputs plus the research and bug data (UXR = interview notes, BUG = bug reports). Items marked (inferred) go beyond the data.*
+
+## 1. Strategic Crisis: The 12-Month "Do Nothing" Scenario
+RouteLogic's market position erodes from the frontline up.
+
+- **Frontline abandonment:** Drivers already bypass the app (texting dispatchers, paper manifests, screenshots) because core actions are slow and buried. UXR-12: five of seven drivers keep a paper manifest, and all seven rank core-action speed above new features.
+- **Findability, not capability:** The product likely does what users need, but they can't find it (UXR-04: frontline staff use ~5% of features and can't find that 5%). Each release adds buttons and removes none (UXR-11, BUG-2079).
+- **Enterprise churn:** A leaner competitor is already being evaluated (UXR-04), and renewal is at risk (UXR-10).
+- **Reputation decay:** Admin strength, the reason customers bought, stops protecting the account once daily drivers disengage (UXR-10).
+- **Trajectory (inferred):** Without action, a few lost enterprise accounts become a "complex and slow" market reputation that the competitor exploits.
+
+## 2. Moment of Misery: What Users Do Outside the Product
+Workarounds are individual and tailored to each user's workload. The evidenced ones:
+
+- **Drivers:** text dispatch to mark stops delivered (UXR-01); screenshot routes each morning (UXR-06); carry paper manifests (UXR-12); retake proof photos repeatedly (UXR-07).
+- **Dispatchers:** run a WhatsApp group as the "real system" (UXR-02); distrust the dashboard board (UXR-09).
+- **Ops and managers:** evaluate competitors (UXR-04).
+- **Drivers on optimizer routes:** override routing daily (UXR-05).
+
+Common thread: every workaround replaces a core action (complete, route, confirm, communicate) that the app makes too slow or too unreliable.
+
+## 3. Problem Hook
+**We are losing existing users to external tools due to the high complexity and slowness of our tool for frontline users. Ultimately we risk losing users to competitors' tools.**
+
+## 4. Value Proposition: Velocity
+**New value:** Frontline users complete core actions (Start Route, Mark Delivered) fast and with confidence, without hunting through menus. Admin power stays intact, but frontline use no longer pays for it in complexity.
+
+**Why now:**
+- Renewal risk is live, not hypothetical (UXR-10).
+- A credible simpler alternative is under active evaluation (UXR-04).
+- Workarounds become habits over time, and habits are harder to reverse (inferred).
+- Frontline voice is unanimous: speed over new features (UXR-12).
+
+## Gaps to Note
+- The hook and value proposition focus on complexity and slowness. The data also shows reliability and sync problems (crashes, offline failure, 8–15 min reassignment lag) that drive the same workarounds. If Velocity is scoped to UX only, those stability issues remain exposed to the competitor narrative, so this should be a deliberate scope decision.
+- The data shows one account evaluating a competitor, not a competitor "attacking our reputation". The hook is worded as a risk for that reason.
+- No quantified data exists on churn, ARR at risk, or the number of accounts affected. The map would be stronger with those figures.
