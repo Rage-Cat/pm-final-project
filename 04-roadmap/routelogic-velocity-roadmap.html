@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic Velocity · Roadmap</title>
+<style>
+  :root { --bg:#f4f6fa; --ink:#1b2430; --muted:#5b6675; --card:#fff; --line:#dde3ec; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Segoe UI, system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#0b2545; color:#fff; padding:24px 32px; }
+  header h1 { margin:0 0 4px; font-size:26px; }
+  header p { margin:0; color:#b9c7dd; font-size:14px; }
+  main { padding:24px 32px 40px; max-width:1200px; margin:0 auto; }
+  .legend { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; font-size:13px; color:var(--muted); align-items:center; }
+  .lanes { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media (max-width:900px){ .lanes{ grid-template-columns:1fr; } }
+  .lane { background:#e9edf4; border-radius:12px; padding:14px; }
+  .lane h2 { margin:0; font-size:16px; letter-spacing:.06em; }
+  .lane .sub { margin:2px 0 12px; font-size:13px; color:var(--muted); }
+  .lane.now { border-top:4px solid #1a9f5c; }
+  .lane.next { border-top:4px solid #e0a100; }
+  .lane.later { border-top:4px solid #6b7a90; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px; cursor:pointer; }
+  .card:hover { box-shadow:0 2px 8px rgba(0,0,0,.1); }
+  .card .top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+  .card h3 { margin:0; font-size:15px; }
+  .id { color:var(--muted); font-weight:600; margin-right:4px; }
+  .badge { font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap; color:#fff; }
+  .qw { background:#1a9f5c; } .mp { background:#2f6fdb; } .fi { background:#8a6bd6; } .ts { background:#c94a4a; }
+  .rationale { margin:8px 0 0; font-size:13px; color:var(--muted); display:none; }
+  .card.open .rationale { display:block; }
+  .hint { font-size:12px; color:var(--muted); margin:6px 0 0; }
+  .cut { margin-top:28px; }
+  .cut h2 { font-size:16px; margin:0 0 10px; }
+  .cut .card { border-style:dashed; background:#fafbfd; }
+  .cut .card h3 { text-decoration:line-through; text-decoration-color:#c94a4a; }
+  .cutgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px; }
+  .cutgrid .card { margin:0; }
+  .toggle { font-size:13px; padding:6px 12px; border:1px solid var(--line); background:#fff; border-radius:8px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RouteLogic Velocity · Roadmap</h1>
+  <p>Team: 2 engineers + 1 designer + 1 CS lead · Persona: Diego, the frontline driver</p>
+</header>
+<main>
+  <div class="legend">
+    <span class="badge qw">Quick Win</span><span class="badge mp">Major Project</span>
+    <span class="badge fi">Fill-In</span><span class="badge ts">Time Sinker</span>
+    <button class="toggle" id="expand">Expand all rationales</button>
+  </div>
+
+  <div class="lanes">
+    <section class="lane now">
+      <h2>NOW</h2><p class="sub">Pilot (4 weeks, 3 accounts)</p>
+      <div id="now"></div>
+    </section>
+    <section class="lane next">
+      <h2>NEXT</h2><p class="sub">GA Release (weeks 5-8)</p>
+      <div id="next"></div>
+    </section>
+    <section class="lane later">
+      <h2>LATER</h2><p class="sub">Backlog</p>
+      <div id="later"></div>
+    </section>
+  </div>
+
+  <section class="cut">
+    <h2>Cut List</h2>
+    <div class="cutgrid" id="cut"></div>
+  </section>
+  <p class="hint">Click any card to show or hide its rationale.</p>
+</main>
+
+<script>
+const Q = { qw:["Quick Win","qw"], mp:["Major Project","mp"], fi:["Fill-In","fi"], ts:["Time Sinker","ts"] };
+const items = {
+  now: [
+    { id:"B1", name:"One-Click Compliance Checklist", q:"mp", why:"This delivers the most for the frontline driver persona and is worth the higher effort." },
+    { id:"B6", name:"Driver Alert Notifications", q:"qw", why:"This solves problems from both personas." }
+  ],
+  next: [
+    { id:"B5", name:"Step Progress Indicator", q:"qw", why:"There is value for the frontline driver at a small amount of effort." },
+    { id:"B7", name:"Contextual AI ETA Display", q:"fi", why:"Low effort but still useful, and it builds on something we already spent time and money on." }
+  ],
+  later: [
+    { id:"B9", name:"Compliance Audit Trail Export", q:"fi", why:"Low effort but still useful." }
+  ],
+  cut: [
+    { id:"B2", name:"Smart Daily Report Auto-Fill", q:"ts", why:"It takes too much effort for little value." },
+    { id:"B3", name:"Shift Handoff Wizard", q:"ts", why:"It takes too much effort for little value." },
+    { id:"B4", name:"Mobile-First Coordinator Dashboard", q:"ts", why:"It takes too much effort for little value." },
+    { id:"B8", name:"Fleet Analytics Manager View", q:"ts", why:"Our focus is on the frontline driver, and this does not help him at all." },
+    { id:"B10", name:"In-App Coordinator Training", q:"fi", why:"This is for coordinators and the persona is a driver." }
+  ]
+};
+for (const lane in items) {
+  const el = document.getElementById(lane);
+  items[lane].forEach(f => {
+    const [label, cls] = Q[f.q];
+    const d = document.createElement("div");
+    d.className = "card";
+    d.innerHTML = `<div class="top"><h3><span class="id">${f.id}</span>${f.name}</h3><span class="badge ${cls}">${label}</span></div><p class="rationale">${f.why}</p>`;
+    d.addEventListener("click", () => d.classList.toggle("open"));
+    el.appendChild(d);
+  });
+}
+let all = false;
+document.getElementById("expand").addEventListener("click", e => {
+  all = !all;
+  document.querySelectorAll(".card").forEach(c => c.classList.toggle("open", all));
+  e.target.textContent = all ? "Collapse all rationales" : "Expand all rationales";
+});
+</script>
+</body>
+</html>
