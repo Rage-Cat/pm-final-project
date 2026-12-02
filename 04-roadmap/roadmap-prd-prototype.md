@@ -39,8 +39,9 @@ _The key elements of your simplified PRD._
 **B6 Driver Alert Notifications** (details in [prd-and-prototype.md](prd-and-prototype.md))
 - **Problem:** reassignments take 8–15 minutes to reach drivers (BUG-2044), so drivers follow stale routes.
 - **Persona:** Diego, frontline driver.
-- **Must-haves:** alert within seconds; per-stop change detail (added, moved, removed); one-tap acknowledge; visible unacknowledged count; acknowledgement time logged.
-- **Out for now:** sound/vibration settings, quiet hours, chat, ETA alerts, notification centre.
+- **Must:** push alert within seconds of a reassignment; alert shows what changed (stop, order); one-tap acknowledge with the new route visible.
+- **Should:** compliance flag alerts. **Could:** dispatcher sees "acknowledged" status.
+- **Won't (now):** sound/vibration settings, quiet hours, two-way chat, ETA alerts (B7), notification centre.
 - **Metric:** time from reassignment to acknowledgement. **Guardrail:** alert dismissal rate.
 
 ## Wireframes / prototype
