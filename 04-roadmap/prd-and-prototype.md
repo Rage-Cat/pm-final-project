@@ -6,9 +6,18 @@
 
 ## Responses
 
-- **The "Now" feature I'm scoping (name + one-line core description):** _(not filled in)_
-- **My finalized Must-Haves (after overriding the AI):** _(not filled in)_
-- **What I demoted from Must → Should/Won't, and why:** _(not filled in)_
-- **One thing my PRD makes explicit that a vague brief would have missed:** _(not filled in)_
-- **Where the prototype revealed a gap in my PRD logic (what I updated):** _(not filled in)_
-- **My shareable prototype URL:** _(not filled in)_
+- **The "Now" feature I'm scoping (name + one-line core description):** B6 Driver Alert Notifications. When dispatch changes a driver's route (add, move or remove a stop), Diego gets an alert within seconds, sees exactly what changed, and confirms with one tap.
+- **My finalized Must-Haves (after overriding the AI):**
+  1. Push alert on route reassignment, within seconds (the 8-15 min gap, BUG-2044).
+  2. Alert shows what changed (stop, order), so Diego can act without opening menus.
+  3. One-tap acknowledge, with the new route visible.
+- **What I demoted from Must → Should/Won't, and why:**
+  - Dispatcher sees "acknowledged" status: Should → Could, because it needs dashboard work (BUG-2072) that doesn't fit the 4-week pilot.
+  - Sound/vibration settings: Could → Won't, because it's V2 polish that doesn't affect the core pain.
+  - Should: compliance flag alerts. Won't (now): quiet hours, two-way chat, ETA alerts (B7), notification centre.
+- **One thing my PRD makes explicit that a vague brief would have missed:** What exactly the alert must show (which stop, and whether it was added, moved or removed). A vague brief would only say "your route changed".
+- **Where the prototype revealed a gap in my PRD logic (what I updated):** _(to fill in: e.g. removed stops needed to stay visible, greyed out, rather than disappear; added/moved/removed also needed persistent markers, not just the one-time alert.)_
+- **My shareable prototype URL:** _(to fill in once published; the file is `driver-alerts-prototype.html` in this folder)_
+
+> Demo extras beyond the PRD's scope, added only to make the prototype feel real: swipe-right to mark delivered, ETAs, the street map, and the info/legend panel.
+> Success metric: time from reassignment to acknowledgement (baseline 8–15 min). Guardrail: alert dismissal rate.

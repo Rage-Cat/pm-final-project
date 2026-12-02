@@ -36,10 +36,16 @@ Interactive version: [routelogic-velocity-roadmap.html](routelogic-velocity-road
 
 _The key elements of your simplified PRD._
 
-_____
+**B6 Driver Alert Notifications** (details in [prd-and-prototype.md](prd-and-prototype.md))
+- **Problem:** reassignments take 8–15 minutes to reach drivers (BUG-2044), so drivers follow stale routes.
+- **Persona:** Diego, frontline driver.
+- **Must:** push alert within seconds of a reassignment; alert shows what changed (stop, order); one-tap acknowledge with the new route visible.
+- **Should:** compliance flag alerts. **Could:** dispatcher sees "acknowledged" status.
+- **Won't (now):** sound/vibration settings, quiet hours, two-way chat, ETA alerts (B7), notification centre.
+- **Metric:** time from reassignment to acknowledgement. **Guardrail:** alert dismissal rate.
 
 ## Wireframes / prototype
 
 _A visual or interactive model of your proposed solution._
 
-_[screenshot or link to your prototype]_
+Interactive prototype of B6 (retro Miami theme): [driver-alerts-prototype.html](driver-alerts-prototype.html). Download it and open it in a browser. Use the dispatcher panel to add, move or remove a stop, then act as Diego: tap the banner, press "Got it", swipe a stop right to deliver, and tap **i** for the legend.
