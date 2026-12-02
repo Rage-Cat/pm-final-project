@@ -17,7 +17,7 @@
   - Should: compliance flag alerts. Won't (now): quiet hours, two-way chat, ETA alerts (B7), notification centre.
 - **One thing my PRD makes explicit that a vague brief would have missed:** What exactly the alert must show (which stop, and whether it was added, moved or removed). A vague brief would only say "your route changed".
 - **Where the prototype revealed a gap in my PRD logic (what I updated):** _(to fill in: e.g. removed stops needed to stay visible, greyed out, rather than disappear; added/moved/removed also needed persistent markers, not just the one-time alert.)_
-- **My shareable prototype URL:** _(to fill in once published; the file is `driver-alerts-prototype.html` in this folder)_
+- **My shareable prototype URL:** https://rage-cat.github.io/pm-final-project/04-roadmap/driver-alerts-prototype.html
 
 > Demo extras beyond the PRD's scope, added only to make the prototype feel real: swipe-right to mark delivered, ETAs, the street map, and the info/legend panel.
 > Success metric: time from reassignment to acknowledgement (baseline 8–15 min). Guardrail: alert dismissal rate.

@@ -48,4 +48,4 @@ _The key elements of your simplified PRD._
 
 _A visual or interactive model of your proposed solution._
 
-Interactive prototype of B6 (retro Miami theme): [driver-alerts-prototype.html](driver-alerts-prototype.html). Download it and open it in a browser. Use the dispatcher panel to add, move or remove a stop, then act as Diego: tap the banner, press "Got it", swipe a stop right to deliver, and tap **i** for the legend.
+Interactive prototype of B6 (retro Miami theme): [open it live](https://rage-cat.github.io/pm-final-project/04-roadmap/driver-alerts-prototype.html) (source: [driver-alerts-prototype.html](driver-alerts-prototype.html)). Use the dispatcher panel to add, move or remove a stop, then act as Diego: tap the banner, press "Got it", swipe a stop right to deliver, and tap **i** for the legend.
