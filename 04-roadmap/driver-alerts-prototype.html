@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic Velocity · Driver Alerts Prototype</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(160deg,#2b1055,#7b2cbf 55%,#ff6a88);display:flex;gap:24px;justify-content:center;align-items:flex-start;padding:24px;flex-wrap:wrap}
+  .phone{width:380px;height:680px;background:#fff;border-radius:28px;box-shadow:0 8px 30px rgba(0,0,0,.2);overflow:hidden;display:flex;flex-direction:column}
+  .top{background:linear-gradient(135deg,#ff2d95,#ff8a3d);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+  .top h1{font-size:18px;margin:0}
+  .foot{justify-content:center;text-align:center;flex:none;padding:8px 12px}.foot h1{font-size:12px;white-space:nowrap;letter-spacing:.5px}
+  .badge{background:#e53935;color:#fff;border-radius:12px;min-width:24px;padding:3px 8px;font-size:14px;font-weight:700;text-align:center}
+  .body{padding:14px;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+  .body>*{flex-shrink:0}
+  .body{overflow:hidden}
+  .body>.stops{flex:1 1 0;min-height:60px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+  .stops>*{flex-shrink:0}
+  .stops::-webkit-scrollbar{width:8px}.stops::-webkit-scrollbar-thumb{background:#ff5e9c;border-radius:4px}
+  .body::-webkit-scrollbar{width:8px}.body::-webkit-scrollbar-thumb{background:#ff5e9c;border-radius:4px}
+  .banner{background:#fff4e5;border:2px solid #f59e0b;border-radius:12px;padding:14px;min-height:56px;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+  .banner.pulse{animation:p 1s 2}
+  @keyframes p{50%{background:#ffe0b2}}
+  .stop{display:flex;gap:12px;align-items:center;border:1px solid #d5dbe3;border-radius:12px;padding:12px;min-height:56px}
+  .stop .n{width:30px;height:30px;border-radius:50%;background:#00b8c4;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+  .stop small{color:#667}
+  .stop.hl{border:2px solid #2e7d32;background:#e8f5e9}
+  .stop.done{opacity:.5}
+  .stop.cancelled{opacity:.6;background:repeating-linear-gradient(135deg,#ece6f5 0 8px,#ddd4ee 8px 16px)!important;border:2px dashed #9a8fb8!important}.stop.cancelled b{text-decoration:line-through}
+  .tag.removed{background:#e53935}
+  .phone{position:relative}.hr{display:flex;align-items:center;gap:8px;margin-right:44px}
+  .top{position:relative}
+  .badge{position:absolute;top:0;right:0;z-index:1;box-sizing:border-box;width:40px;height:40px;min-width:0;padding:7px 0 0 6px;border-radius:0 0 0 100%;background:#ffe66d;color:#000;font-size:20px;font-weight:900;font-style:normal;text-align:center;line-height:1;text-transform:none}
+  .badge::before{content:"";position:absolute;top:0;right:0;width:56px;height:56px;z-index:-1;border-radius:0 0 0 100%;background:radial-gradient(circle at 100% 0,transparent 0 41px,#ffb938 41px 45px,transparent 45px 48px,#ff8a3d 48px 52px,transparent 52px)}
+  .info{width:26px;height:26px;border-radius:8px;border:2px solid #2d1b69;box-shadow:2px 2px 0 #2d1b69;background:#7b4dff;color:#fff;font-weight:900;font-size:15px;font-style:normal;font-family:inherit;cursor:pointer;line-height:1;padding:0}.info:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #2d1b69}
+  .help{position:absolute;inset:0;background:rgba(45,27,105,.75);display:flex;align-items:center;justify-content:center;padding:14px;z-index:10}
+  .helpbox{background:#fff;color:#2d1b69;border:3px solid #2d1b69;box-shadow:5px 5px 0 #ff5e9c;border-radius:14px;padding:14px;max-height:100%;overflow-y:auto;font-size:13px;text-transform:none;font-style:normal}
+  .helpbox h2{font-size:14px;margin:6px 0;text-transform:uppercase;color:#ff2d95}.helpbox ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+  .lg{display:flex;align-items:center;gap:10px;margin:6px 0}.helpbox .btn{margin-top:10px;width:100%}
+  .btn{min-height:56px;min-width:48px;border:0;border-radius:12px;font-size:18px;font-weight:700;  cursor:pointer;background:#d6226f;color:#fff;padding:0 18px}
+    .btn.ok{background:#00a99d}
+    .btn.ghost{background:#e8ecf1;color:#d6226f}
+  .chip{display:inline-block;padding:4px 10px;border-radius:12px;font-size:13px;font-weight:700;color:#fff}
+  .added{background:#2e7d32}.removed{background:#c62828}.moved{background:#ef6c00}
+  .card{border:2px solid #f59e0b;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+  .conf{text-align:center;background:#e8f5e9;border-radius:12px;padding:12px;font-weight:700;color:#2e7d32}
+  .panel{width:300px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:10px}
+  .panel h2{margin:0;font-size:16px}
+  .panel .btn{font-size:15px;min-height:48px}
+  .metric{font-size:13px;color:#445;background:#f3f6fa;border-radius:8px;padding:8px}
+  .log div{font-size:12px;color:#556;border-bottom:1px solid #eee;padding:3px 0}
+  label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#445;font-weight:600;margin-bottom:8px}
+  select,input{min-height:44px;font-size:15px;border:1px solid #c5ccd6;border-radius:8px;padding:0 8px}
+  .empty{color:#667;text-align:center;padding:20px 0}
+  .map{width:100%;border-radius:12px;display:block}
+  .mapbg{fill:#dfe8f1}.mapline{fill:none;stroke:#5b6b7d;stroke-width:3;stroke-dasharray:6 4}
+  .pin{fill:#5b6b7d}.pinhl{fill:#e53935;animation:pp 1s infinite}
+  @keyframes pp{50%{opacity:.4}}
+  /* THEME: retro 80s Miami */
+  body{font-family:"Trebuchet MS","Segoe UI",sans-serif;min-height:100vh;
+    background:radial-gradient(circle at 50% 28%,#ffe66d 0,#ff9a5a 9%,transparent 10%),linear-gradient(#ff5e9c 0,#ff8e72 45%,#2d1b69 46%,#1b1042 100%)}
+  .phone{background:#fff6e5;border:5px solid #00c2b8;border-radius:34px;box-shadow:8px 8px 0 #ff5e9c}
+  .top{background:linear-gradient(90deg,#00c2b8,#ff5e9c);color:#fff;text-transform:uppercase;font-style:italic;letter-spacing:1px}
+  .top h1{text-shadow:2px 2px 0 #2d1b69}
+  .badge{background:#ffe66d;color:#2d1b69}
+  .stop{background:#e6fbf8;border:3px solid #00c2b8;border-radius:16px;box-shadow:3px 3px 0 #ff5e9c}
+  .stop .n{background:#ff5e9c;border-radius:8px}
+  .stop.hl{background:#fff0a8;border-color:#ff5e9c}
+  .stop.sel{background:#fff0a8;border-color:#ff5e9c}
+  .tag{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;font-size:14px;font-weight:900;color:#fff;border:2px solid #2d1b69;box-shadow:2px 2px 0 #2d1b69;vertical-align:middle;margin-left:4px;line-height:1}
+  .tags{margin-left:auto;display:flex;gap:6px;flex:none}.tags .tag{margin-left:0}
+  .tag.added{background:#00c2b8}.tag.moved{background:#ff5e9c}
+  .pinhl{stroke:#ffb300!important;stroke-width:3!important}
+  .pinsel{fill:#ff5e9c!important;stroke:#ffb300!important;stroke-width:3!important}
+  .banner{background:#ffe66d;border:3px solid #2d1b69;box-shadow:4px 4px 0 #2d1b69;color:#2d1b69}
+  .card{background:#fff;border:3px solid #ff5e9c;box-shadow:4px 4px 0 #00c2b8}
+  .btn{background:#ff5e9c;border-radius:16px;box-shadow:3px 3px 0 #2d1b69;text-transform:uppercase;font-style:italic}
+  .btn.ok{background:#00c2b8}
+  .btn.ghost{background:#fff;color:#2d1b69;border:3px solid #2d1b69}
+  .conf{background:#c9fff5;color:#007a73;border:3px solid #00c2b8}
+  .panel{border:3px solid #00c2b8;box-shadow:5px 5px 0 #ff5e9c}
+  .map{border:3px solid #00c2b8;border-radius:16px;box-shadow:3px 3px 0 #ff5e9c}
+  .mapbg{fill:#f1ece2}
+  .mapline{stroke:#ff5e9c;stroke-width:4}
+  .pin{fill:#00c2b8;stroke:#2d1b69;stroke-width:2}
+  .pinhl{fill:#ff5e9c}
+  .pindone{fill:#9aa5b1;stroke:#fff}
+  .swipe{position:relative;border-radius:16px}
+  .swbg{position:absolute;inset:0;background:#00c2b8;color:#fff;font-weight:900;font-style:italic;text-transform:uppercase;border-radius:16px;display:flex;align-items:center;padding-left:18px}
+  .swipe .stop.hl,.swipe .stop.sel{background:#fff0a8;border-color:#ff5e9c}
+  .swipe .stop{position:relative;background:#e6fbf8;touch-action:pan-y;user-select:none;cursor:grab}
+  .hint{text-align:center;font-size:13px;color:#2d1b69;opacity:.7}
+</style>
+<script>window.THEME={map:true}</script>
+</head>
+<body>
+
+<div class="phone" id="phone"></div>
+
+<div class="panel">
+  <h2>Demo controls (dispatcher side)</h2>
+  <div class="metric">Simulates what dispatch does. Not part of the driver app.</div>
+  <div id="form"></div>
+  <button class="btn ghost" onclick="reset()">Reset demo</button>
+  <div class="metric" id="metric">Time to acknowledge: –<br>Baseline today: 8–15 min (BUG-2044)</div>
+  <div class="log" id="log"></div>
+</div>
+
+<script>
+// Single state object, rendered by hand (mirrors "useState only", mock data, no APIs)
+const START = [
+  {id:1,name:"Vice Beach Warehouse",time:"09:00",act:"09:03",done:true,num:0},
+  {id:2,name:"Ocean Drive Mini-Mart",time:"09:40",num:1},
+  {id:3,name:"Leonida Keys Marina",time:"10:30",num:2},
+  {id:4,name:"Port Gellhorn Docks",time:"11:15",num:3},
+  {id:5,name:"Grassrivers Gas Station",time:"12:00",num:4}
+];
+const LOCATIONS = ["Vice Beach Warehouse","Ocean Drive Mini-Mart","Leonida Keys Marina","Port Gellhorn Docks","Grassrivers Gas Station","Ambrosia Sugar Mill","Kalaga Park Kiosk","Vice City Mall","Starfish Island Villa","Vice City Airport Cargo"];
+let S;
+function reset(){
+  if(S) S.timers.forEach(clearTimeout);
+  S={route:JSON.parse(JSON.stringify(START)),dispatch:JSON.parse(JSON.stringify(START)),pending:[],screen:"list",ack:null,lastAckStops:[],extraCount:0,nextNum:5,log:[],metric:null,timers:[],pulse:false};
+  render();renderForm();renderLog();document.getElementById("metric").innerHTML="Time to acknowledge: –<br>Baseline today: 8–15 min (BUG-2044)";
+}
+function now(){return new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+function addLog(t){S.log.unshift(now()+" · "+t);renderLog()}
+function renderLog(){document.getElementById("log").innerHTML=S.log.map(x=>"<div>"+x+"</div>").join("")}
+
+// Dispatcher form: the dispatcher picks the action, the stop and the position
+let formAction="moved";
+const $=id=>document.getElementById(id);
+const isOpen=s=>!s.done&&!s.cancelled;
+function openStops(){return S.dispatch.filter(isOpen)}
+function renderForm(){
+  const open=openStops();
+  const stopOpts=open.map((s,i)=>`<option value="${s.id}">#${S.dispatch.indexOf(s)} ${s.name} (position ${i+1})</option>`).join("");
+  const posOpts=n=>Array.from({length:n},(_,i)=>`<option value="${i+1}"${i+1===n&&formAction==="added"?" selected":""}>${i+1}</option>`).join("");
+  let f=`<label>Action<select id="fAction" onchange="formAction=this.value;renderForm()">
+    <option value="moved"${formAction==="moved"?" selected":""}>Move a stop</option>
+    <option value="added"${formAction==="added"?" selected":""}>Add a stop</option>
+    <option value="removed"${formAction==="removed"?" selected":""}>Remove a stop</option></select></label>`;
+  if(formAction==="added"){
+    const onRoute=S.dispatch.filter(s=>!s.cancelled).map(s=>s.name);
+    const avail=LOCATIONS.filter(l=>!onRoute.includes(l));
+    f+=avail.length
+      ?`<label>Location<select id="fName">${avail.map(l=>`<option>${l}</option>`).join("")}</select></label>
+        <label>Insert at position<select id="fPos">${posOpts(open.length+1)}</select></label>`
+      :`<div class="metric">All known locations are already on the route.</div>`;
+  }
+  else f+=`<label>Which stop?<select id="fStop">${stopOpts}</select></label>`
+    +(formAction==="moved"?`<label>Move to position<select id="fPos">${posOpts(open.length)}</select></label>`:"");
+  f+=`<button class="btn" onclick="sendChange()">Send to driver</button>`;
+  $("form").innerHTML=f;
+}
+function shiftTime(m,d){const [h,mi]=m.split(":").map(Number),t=Math.max(0,h*60+mi+d);return String(Math.floor(t/60)%24).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function sendChange(){
+  const open=openStops(), fi=S.dispatch.findIndex(s=>!s.done), first=fi<0?S.dispatch.length:fi;
+  let c;
+  if(formAction==="added"){
+    if(!$("fName")){addLog("No locations left to add");return}
+    const name=$("fName").value, pos=+$("fPos").value;
+    const id=100+(S.extraCount=(S.extraCount||0)+1);
+    const at=first+pos-1, num=at, prev=S.dispatch[at-1];
+    const shift=m=>{const [h,mi]=m.split(":").map(Number),t=h*60+mi+30;return String(Math.floor(t/60)%24).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+    S.dispatch.splice(at,0,{id,name,time:shift(prev.time),num,flag:"added",added:true});
+    S.dispatch.slice(at+1).forEach(x=>{if(isOpen(x))x.time=shift(x.time)});
+    c={stopId:id,name,kind:"added",text:"New delivery added as stop #"+num+" in your route"};
+  } else {
+    const id=+$("fStop").value, s=S.dispatch.find(x=>x.id===id), from=open.findIndex(x=>x.id===id)+1;
+    if(formAction==="removed"){
+      const at=S.dispatch.indexOf(s);
+      S.dispatch.splice(at,1);
+      S.dispatch.slice(at).forEach(x=>{if(isOpen(x))x.time=shiftTime(x.time,-30)});
+      s.cancelled=true;delete s.flag;delete s.added;delete s.moved;
+      S.dispatch.push(s);
+      c={stopId:id,name:s.name,kind:"removed",text:"Cancelled by dispatch, no longer on your route"};
+    } else {
+      const to=+$("fPos").value;
+      if(to===from){addLog("Stop is already at position "+to);return}
+      const slots=S.dispatch.filter(isOpen).map(x=>x.time);
+      S.dispatch.splice(S.dispatch.indexOf(s),1);
+      S.dispatch.splice(first+to-1,0,s);s.flag="moved";s.moved=true;
+      S.dispatch.filter(isOpen).forEach((x,k)=>x.time=slots[k]);
+      c={stopId:id,name:s.name,kind:"moved",text:"Moved from stop #"+(first+from-1)+" to stop #"+(first+to-1)};
+    }
+  }
+  renderForm();
+  deliver([c]);
+}
+function deliver(changes){
+  addLog("Dispatch sent: "+changes[0].kind+" "+changes[0].name);
+  const sentAt=Date.now();
+  // FR1: alert shows within seconds (simulated 2 s delay)
+  S.timers.push(setTimeout(()=>{
+    changes.forEach(c=>{
+      S.pending=S.pending.filter(p=>p.stopId!==c.stopId); // dedupe: latest wins
+      S.pending.push({...c,sentAt});
+    });
+    S.pulse=true;
+    if(S.screen==="success") S.screen="list";
+    addLog("Alert delivered to driver");
+    render();
+    // Smart behaviour: re-surface once if not acknowledged
+    S.timers.push(setTimeout(()=>{if(S.pending.length){S.pulse=true;addLog("Reminder shown once");render()}},15000));
+  },2000));
+}
+
+function openAlert(){S.screen="alert";render()}
+function acknowledge(){
+  // FR3: one tap
+  const t=now();
+  const secs=Math.round((Date.now()-Math.min(...S.pending.map(p=>p.sentAt)))/1000);
+  S.lastAckStops=S.pending.map(p=>p.stopId);
+  S.route=JSON.parse(JSON.stringify(S.dispatch));
+  S.ack={time:t,secs};
+  S.pending=[];S.pulse=false;S.screen="list";
+  addLog("Driver acknowledged ("+secs+"s)");
+  document.getElementById("metric").innerHTML="Time to acknowledge: <b>"+secs+" s</b><br>Baseline today: 8–15 min (BUG-2044)";
+  render();
+}
+function back(){S.screen="list";render()}
+
+const T=Object.assign({title:"Today's route",alertTitle:"Route changed",updated:"Updated route",got:"Got it",later:"Later",ackd:"Acknowledged at",back:"Back to route",
+  banner:n=>`⚠ Route updated (${n} change${n>1?"s":""})`,stopName:(s,i)=>s.name,map:false,empty:"No new alerts. Use the demo controls to simulate a reassignment."},window.THEME||{});
+function mapHtml(hlIds){
+  const stops=S.route.map((s,i)=>({s,n:i}))  .filter(o=>isOpen(o.s));
+  // Positions are fixed per stop id so pins don't jump when the route changes
+  const XS=[60,120,175,230,290],YS=[35,70,100];
+  const pos=s=>{const k=(s.id*4)%15;return [XS[k%5],YS[Math.floor(k/5)]]};
+  const pts=stops.map(o=>pos(o.s));
+  const line=pts.map((p,i)=>i?`L${p[0]} ${pts[i-1][1]} L${p[0]} ${p[1]}`:`M${p[0]} ${p[1]}`).join(" ");
+  const pins=stops.map(o=>{const [x,y]=pos(o.s);const h=hlIds.includes(o.s.id), sl=S.sel===o.s.id;
+    return `<g><circle cx="${x}" cy="${y}" r="${h||sl?11:8}" class="pin ${h?"pinhl":""} ${sl?"pinsel":""} ${o.s.done?"pindone":""}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">${o.s.done?"✓":o.n}</text></g>`}).join("");
+  const base=`<path d="M0 150 Q60 130 110 160 T230 170 T340 150 V200 H0Z" fill="#8fd8e8"/>
+    <path d="M250 0 H340 V60 Q300 70 270 40Z" fill="#a8e6b8"/><rect x="20" y="20" width="60" height="40" rx="6" fill="#a8e6b8"/>
+    <g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round">    <path d="M0 70 H340"/><path d="M120 0 V150"/><path d="M0 35 H340"/><path d="M60 0 V150"/><path d="M175 0 V150"/><path d="M290 0 V140"/><path d="M230 0 V150"/><path d="M0 100 H340"/></g>
+    <g stroke="#ffe08a" stroke-width="3" fill="none"><path d="M0 70 H340"/><path d="M120 0 V150"/></g>
+    <g fill="#f3e9d8" opacity=".55"><rect x="68" y="42" width="44" height="22" rx="3"/><rect x="128" y="42" width="40" height="22" rx="3"/><rect x="182" y="78" width="42" height="16" rx="3"/><rect x="238" y="42" width="44" height="22" rx="3"/><rect x="68" y="106" width="44" height="12" rx="3"/><rect x="298" y="78" width="36" height="16" rx="3"/></g>`;
+  return `<svg class="map" viewBox="0 0 340 200"><rect width="340" height="200" class="mapbg"/>${base}<path d="${line}" class="mapline"/>${pins}</svg>`;
+}
+function nextEta(){
+  const m=S.dispatch.map(s=>s.time).filter(t=>/^\d\d:\d\d$/.test(t)).sort().pop()||"12:00";
+  const [h,mi]=m.split(":").map(Number),t=h*60+mi+30;
+  return String(Math.floor(t/60)%24).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
+}
+function numbered(fn){return S.route.map((s,i)=>fn(s,i)).join("")}
+function stopHtml(s,hl,i,swipe){
+  const card=`<div class="stop ${s.done?"done":""} ${s.cancelled?"cancelled":""} ${hl?"hl":""} ${S.sel===s.id?"sel":""}" data-sid="${s.id}">`+`<div class="n">${s.done?"✓":s.cancelled?"✕":i}</div><div><b>${T.stopName(s,i)}</b><br><small>${s.cancelled?"Cancelled by dispatch":`ETA ${s.time}${s.done?` (${s.act||"–"}) · delivered`:""}`}</small></div><div class="tags">${s.cancelled?`<span class="tag removed" title="Removed by dispatch">✕</span>`:""}${s.added?`<span class="tag added" title="Added by dispatch">+</span>`:""}${s.moved?`<span class="tag moved" title="Moved by dispatch">↕</span>`:""}</div></div>`;
+  return swipe&&isOpen(s)?`<div class="swipe" data-id="${s.id}"><div class="swbg">✓ Delivered</div>${card}</div>`:card;
+}
+function markDelivered(id){
+  const act=new Date().toTimeString().slice(0,5);
+  const mark=arr=>{const i=arr.findIndex(s=>s.id===id);if(i<0)return;const [s]=arr.splice(i,1);s.done=true;s.act=act;delete s.flag;const f=arr.findIndex(x=>!x.done);arr.splice(f<0?arr.length:f,0,s)};
+  const name=(S.route.find(s=>s.id===id)||{}).name;
+  mark(S.route);mark(S.dispatch);
+  addLog("Driver marked delivered: "+name);
+  renderForm();render();
+}
+// Swipe right on a stop to mark it delivered (mouse or touch)
+let drag=null;
+document.addEventListener("pointerdown",e=>{
+  const el=e.target.closest(".swipe .stop");if(!el)return;
+  drag={el,x:e.clientX,dx:0,id:+el.parentElement.dataset.id};
+  el.setPointerCapture(e.pointerId);el.style.transition="none";
+});
+document.addEventListener("pointermove",e=>{
+  if(!drag)return;drag.dx=Math.max(0,e.clientX-drag.x);drag.el.style.transform="translateX("+drag.dx+"px)";
+});
+function endDrag(){
+  if(!drag)return;const d=drag;drag=null;wasDrag=d.dx>8;
+  if(d.dx>110){markDelivered(d.id)}else{d.el.style.transition="transform .2s";d.el.style.transform=""}
+}
+let wasDrag=false;
+document.addEventListener("click",e=>{
+  const el=e.target.closest(".stop[data-sid]");if(!el)return;
+  if(wasDrag){wasDrag=false;return}
+  const id=+el.dataset.sid;S.sel=S.sel===id?null:id;render();
+});
+document.addEventListener("pointerup",endDrag);
+document.addEventListener("pointercancel",endDrag);
+function render(){
+  const p=document.getElementById("phone");
+  const os=p.querySelector(".stops"), keep=os?os.scrollTop:0;
+  const n=S.pending.length, allDone=S.route.length>0&&S.route.every(s=>s.done||s.cancelled);
+  let head=`<div class="top"><h1>${T.title}</h1><span class="hr"><button class="info" title="How to use this screen" onclick="S.help=true;render()">i</button><span class="badge" title="Unacknowledged alerts">${n}</span></span></div>`;
+  let body="",foot="";
+  if(S.screen==="list"){
+    body=(n?`<div class="banner ${S.pulse?"pulse":""}" onclick="openAlert()"><span>${T.banner(n)}</span><span>View ›</span></div>`:"")
+      +(T.map&&!allDone?mapHtml(S.route.filter(s=>s.flag&&!s.done).map(s=>s.id)):"")
+      +(allDone?`<div class="conf" style="text-align:center;font-size:18px">🎉 All deliveries complete<br><small>Everything is done for this route. Nice work!</small></div>`:"")
+      +`<div class="stops">`+numbered((s,n)=>stopHtml(s,!!s.flag&&!s.done,n,true))+`</div>`;
+    foot="";
+  } else if(S.screen==="alert"){
+    head=`<div class="top"><h1>${T.alertTitle}</h1><span class="badge">${n}</span></div>`;
+    body=S.pending.map(c=>`<div class="card"><span class="chip ${c.kind}">${c.kind.toUpperCase()}</span><b style="font-size:20px">${c.name}</b><span>${c.text}</span></div>`).join("")
+      +`<div style="flex:1"></div><button class="btn ok" onclick="acknowledge()">${T.got}</button><button class="btn ghost" onclick="back()">${T.later}</button>`;
+  } else {
+    head=`<div class="top"><h1>${T.updated}</h1><span class="badge">0</span></div>`;
+    body=`<div class="conf">✔ ${T.ackd} ${S.ack.time}</div>`
+      +(T.map?mapHtml(S.lastAckStops):"")
+      +`<div class="stops">`+numbered((s,n)=>stopHtml(s,S.lastAckStops.includes(s.id),n))+`</div>`
+      +`<button class="btn" onclick="back()">${T.back}</button>`;
+  }
+  p.innerHTML=head+`<div class="body">${body}</div>`+foot
+    +(S.help&&S.screen==="list"?`<div class="help"><div class="helpbox"><h2>How to use this screen</h2>
+      <ul><li>Your stops are listed in route order. Tap a stop to highlight it on the map.</li>
+      <li><b>Swipe a stop right</b> to mark it delivered.</li>
+      <li>When dispatch changes your route, a banner appears. Tap it, review the changes, then tap <b>Got it</b>.</li>
+      <li>The number in the top corner is how many changes you haven't acknowledged yet.</li></ul>
+      <h2>Legend</h2>
+      <div class="lg"><span class="tag added">+</span> Stop added by dispatch</div>
+      <div class="lg"><span class="tag moved">↕</span> Stop moved by dispatch</div>
+      <div class="lg"><span class="tag removed">✕</span> Stop removed. It stays at the bottom, greyed out</div>
+      <button class="btn" onclick="S.help=false;render()">Close</button></div></div>`:"");
+  const ns=p.querySelector(".stops");if(ns)ns.scrollTop=keep;
+}
+reset();
+</script>
+</body>
+</html>
