@@ -27,6 +27,7 @@ B6 Driver Alert Notifications is validated with a 4-week pilot in 3 enterprise a
 | Baseline | Not measured yet. Measured in week 0, before alerts go on, from the delivery log (change timestamps) and a dispatcher tally of WhatsApp and call handling. Time to acknowledge can't be logged without alerts, so it is estimated from the tally. The only known figure is the 8-15 minute lag (BUG-2044) |
 | Guardrail and boundary | Dismissal rate 20% or lower. Investigate above 20%, kill above 35% |
 | Secondary (read, not decided on) | Share of changes still handled by WhatsApp, calls or texts (dispatcher tally) |
+| Funding gate | Weeks 1-4 are released only if the week 0 baseline confirms the lag is real: a median of 5 minutes or more from change to driver awareness (my proposal, set below the 8-15 minute bug range). If the lag is already shorter, alerts stay off and the effort moves to the next bet, delivery confirmation |
 | Duration | Week 0 baseline, then 4 weeks with B6 (weeks 1-4). Covers at least two full weekly cycles |
 | Read date | Last day of week 4, feeding the go/no-go at week 5 |
 | Segments | Account, depot, change type (added, moved, removed stop), device and signal quality |

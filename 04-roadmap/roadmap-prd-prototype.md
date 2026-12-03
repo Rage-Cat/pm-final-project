@@ -15,10 +15,12 @@ _Future direction, key milestones, and phased execution over time._
 Interactive version: [open the roadmap](https://rage-cat.github.io/pm-final-project/04-roadmap/routelogic-velocity-roadmap.html) (opens in a browser).
 
 ### NOW: Pilot (4 weeks, 3 accounts)
-- **B1 One-Click Compliance Checklist** (Major Project): delivers the most for the frontline driver persona and is worth the higher effort.
-- **B6 Driver Alert Notifications** (Quick Win): solves problems from both personas.
+- **B6 Driver Alert Notifications** (Quick Win): solves problems from both personas. It is the only item in the pilot.
+
+**Why B6 first:** it targets the 8-15 minute reassignment lag (BUG-2044), the one driver pain with a measurable baseline and a clear owner. The three-screen delivery confirmation is Diego's biggest pain, but there is no baseline for it yet, so it is the next bet once B6 has been read out. B1 is not part of this pilot.
 
 ### NEXT: GA Release (weeks 5-8)
+- **B1 One-Click Compliance Checklist** (Major Project): delivers the most for the frontline driver persona and is worth the higher effort. Scoped after the week 5 go/no-go, not built during the pilot.
 - **B5 Step Progress Indicator** (Quick Win): value for the frontline driver at a small amount of effort.
 - **B7 Contextual AI ETA Display** (Fill-In): low effort but still useful, and builds on something we already spent time and money on.
 
