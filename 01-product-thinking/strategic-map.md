@@ -6,9 +6,9 @@
 
 ## Responses
 
-- **Feature with no strategic answer (why is this a 12-week priority?):** _(not filled in)_
-- **Feature that looks "correct" but has zero strategic weight:** _(not filled in)_
-- **V3 vs your Step 1 baseline — what changed, and was it your PM knowledge that forced usefulness?:** _(not filled in)_
+- **Feature with no strategic answer (why is this a 12-week priority?):** Glass/bottle amounts.
+- **Feature that looks "correct" but has zero strategic weight:** Smart bottle sync.
+- **V3 vs your Step 1 baseline — what changed, and was it your PM knowledge that forced usefulness?:** Honestly I think that for the most part, adding more description is better, but some points are also just exactly the same as V1 but with more words, which isn't always a good thing. A balance is important.
 
 ----------
 
