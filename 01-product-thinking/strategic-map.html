@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RouteLogic Velocity · Strategic map</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f4f6fb;color:#1c2333}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}
+h1{margin:0 0 4px;font-size:26px}
+.sub{color:#5a6478;margin:0 0 20px}
+h2{font-size:18px;margin:28px 0 12px;border-left:5px solid #7b4dff;padding-left:10px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:13px}
+.card h3{margin:0 0 6px;font-size:15px}
+.card ul{margin:6px 0 0;padding-left:18px}
+.tag{display:inline-block;background:#eee;border-radius:4px;padding:1px 6px;font-size:11px;color:#5a6478}
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+.step{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);border-top:5px solid #ff8a3d;font-size:13px;position:relative}
+.step:not(:last-child)::after{content:"\2192";position:absolute;right:-22px;top:42%;font-size:22px;color:#ff8a3d;font-weight:700}
+.step b{display:block;margin-bottom:4px}
+.step:nth-child(4){border-top-color:#e24a4a}
+.step:nth-child(5){border-top-color:#b3202a}
+.inf{border-style:dashed}
+@media(max-width:900px){.chain{grid-template-columns:1fr}.step:not(:last-child)::after{content:"\2193";right:auto;left:48%;top:auto;bottom:-24px}}
+.drv{border-top:5px solid #7b4dff}.dsp{border-top:5px solid #1d9a6c}.ops{border-top:5px solid #2b7be4}
+.hook{background:#fff2ec;border-left:5px solid #ff8a3d}
+.val{background:#e8f7f0;border-left:5px solid #1d9a6c}
+.hv{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:6px}
+.hv .arr{font-size:30px;text-align:center;color:#7b4dff;font-weight:700}
+@media(max-width:700px){.hv{grid-template-columns:1fr}.hv .arr{transform:rotate(90deg)}}
+.gap{background:#fffbe6;border-left:5px solid #e0b400}
+.note{font-size:12px;color:#5a6478;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>RouteLogic "Velocity" · Strategic map</h1>
+<p class="sub">From the 12-month "do nothing" crisis to the value proposition. Evidence: UXR = interview notes, BUG = bug reports. Dashed boxes are inferred.</p>
+
+<h2>1. The 12-month "do nothing" crisis</h2>
+<div class="chain">
+  <div class="step"><b>Core actions get buried</b>Each release adds buttons, removes none. <span class="tag">UXR-11, BUG-2079</span></div>
+  <div class="step"><b>Frontline abandons the app</b>Texts, paper, screenshots. 5 of 7 drivers carry paper. <span class="tag">UXR-12</span></div>
+  <div class="step"><b>Competitor evaluated</b>A leaner tool is under review. <span class="tag">UXR-04</span></div>
+  <div class="step"><b>Renewal at risk</b>Admin strength stops protecting the account. <span class="tag">UXR-10</span></div>
+  <div class="step inf"><b>"Complex and slow" reputation</b>Competitor exploits lost accounts. <span class="tag">inferred</span></div>
+</div>
+
+<h2>2. Moment of misery: workarounds by role</h2>
+<div class="grid g3">
+  <div class="card drv"><h3>Drivers</h3><ul>
+    <li>Text dispatch to mark a stop delivered <span class="tag">UXR-01</span></li>
+    <li>Screenshot routes each morning <span class="tag">UXR-06</span></li>
+    <li>Carry paper manifests <span class="tag">UXR-12</span></li>
+    <li>Retake proof photos repeatedly <span class="tag">UXR-07</span></li>
+    <li>Override optimizer routes daily <span class="tag">UXR-05</span></li></ul></div>
+  <div class="card dsp"><h3>Dispatchers</h3><ul>
+    <li>WhatsApp group as the "real system" <span class="tag">UXR-02</span></li>
+    <li>Distrust the dashboard board <span class="tag">UXR-09</span></li></ul></div>
+  <div class="card ops"><h3>Ops and managers</h3><ul>
+    <li>Evaluate competitors <span class="tag">UXR-04</span></li></ul></div>
+</div>
+<p class="small" style="font-size:13px;color:#5a6478">Common thread: every workaround replaces a core action (complete, route, confirm, communicate) that the app makes too slow or too unreliable.</p>
+
+<h2>3 + 4. Problem hook to value proposition</h2>
+<div class="hv">
+  <div class="card hook"><h3>Problem hook</h3>We are losing existing users to external tools due to the high complexity and slowness of our tool for frontline users. Ultimately we risk losing users to competitors' tools.</div>
+  <div class="arr">&rarr;</div>
+  <div class="card val"><h3>Velocity</h3>Frontline users complete core actions (Start Route, Mark Delivered) fast and with confidence, without hunting through menus. Admin power stays intact.</div>
+</div>
+<div class="grid g3" style="margin-top:14px">
+  <div class="card"><h3>Why now</h3><ul>
+    <li>Renewal risk is live <span class="tag">UXR-10</span></li>
+    <li>Simpler alternative under evaluation <span class="tag">UXR-04</span></li>
+    <li>Workarounds harden into habits <span class="tag">inferred</span></li>
+    <li>Drivers: speed over new features <span class="tag">UXR-12</span></li></ul></div>
+</div>
+
+<h2>Gaps to note</h2>
+<div class="grid g3">
+  <div class="card gap">Reliability and sync problems (crashes, offline failure, 8-15 min reassignment lag) drive the same workarounds. Scope Velocity to them deliberately.</div>
+  <div class="card gap">The data shows one account evaluating a competitor, not a competitor "attacking our reputation".</div>
+  <div class="card gap">No data yet on churn, ARR at risk, or number of accounts affected.</div>
+</div>
+<p class="note">Source: 01-product-thinking/strategic-map.md</p>
+</div>
+</body>
+</html>
