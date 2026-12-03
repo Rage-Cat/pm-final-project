@@ -67,3 +67,5 @@ Common thread: every workaround replaces a core action (complete, route, confirm
 
 - **V3 vs the Step 1 baseline:** Honestly I think that for the most part, adding more description is better, but some points are also just exactly the same as V1 but with more words, which isn't always a good thing. A balance is important.
 - **Key takeaway, the PM thinks while the AI executes:** Critical thinking around a topic is still important. AI is a support to handle massive amounts of data, but we still need to ask the right questions.
+
+**Visual version:** [strategic-map.html](strategic-map.html) | live: https://rage-cat.github.io/pm-final-project/01-product-thinking/strategic-map.html
