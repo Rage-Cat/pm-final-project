@@ -28,22 +28,22 @@
 - Drivers: a short in-app tip and a "what if I miss an alert" answer.
 - Demo video and release notes.
 
-**Ownership** (named individuals to confirm before sign-off; each has a date)
+**Ownership** (role-based; each has a date)
 
 | Activity | Owner | Due |
 |---|---|---|
 | Plan, metrics, go/no-go decision | PM (me) | Go/no-go at week 5 |
-| Alert build and delivery log (launch gate) | Engineering lead [name] | Before week 1 |
-| Pilot account opt-in and briefings | CS manager [name] | Week 1 |
+| Alert build and delivery log (launch gate) | Engineering lead | Before week 1 |
+| Pilot account opt-in and briefings | CS manager | Week 1 |
 | Weekly metric review | PM (me) | Every Monday |
-| Support FAQ and escalation path | Support lead [name] | Before week 1 |
+| Support FAQ and escalation path | Support lead | Before week 1 |
 
 **Budget and gaps**
 - No paid spend.
 - Engineering time for the delivery log, which is a **launch gate**: without it the headline metric can't be measured.
 - Dispatcher "acknowledged" view (BUG-2072, currently a Could).
 - No design resource, so the demo reuses the prototype.
-- To confirm before launch: pilot accounts have opted in, and phone notification permissions and battery settings don't block pushes.
+- To confirm before launch: pilot accounts have agreed to take part and send route changes in-app, and phone notification permissions and battery settings don't block pushes.
 
 **Timeline**
 1. **Phase 1, beta (weeks 1-4):** 3 pilot accounts, drivers only. Measure the baselines in weeks 1-2.
