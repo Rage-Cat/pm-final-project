@@ -6,11 +6,37 @@
 
 ## Responses
 
-- **Role, who are you solving for?:** _(not filled in)_
-- **Goal, what is this user ultimately trying to achieve?:** _(not filled in)_
-- **Friction, the main barrier (moment of misery) stopping them:** _(not filled in)_
-- **External tools the user is forced to use:** _(not filled in)_
-- **The process, the 3–5 manual steps they take:** _(not filled in)_
-- **Core frustration, where the process feels most "broken":** _(not filled in)_
-- **The evidence, a quote or behavior from the research:** _(not filled in)_
-- **Journey map, a shareable link or the map file you committed:** _(not filled in)_
+- **Role, who are you solving for?:** Diego, the frontline driver.
+- **Goal, what is this user ultimately trying to achieve?:** Confirm each delivery quickly and move on to the next stop without fighting the app.
+- **Friction, the main barrier (moment of misery) stopping them:** *"To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead."* Core actions are buried under accumulated features (BUG-2055, BUG-2079), so he abandons the app for a text message.
+- **External tools the user is forced to use:**
+  - **Evidenced:** SMS/text messages to his dispatcher in place of marking stops delivered in the app (UXR-01).
+  - **Adjacent behaviors from the same driver population:** paper manifests carried "just in case" (UXR-12), morning route screenshots (UXR-06), and a WhatsApp group as the "real system" on the dispatch side (UXR-02).
+- **The process, the 3–5 manual steps they take:**
+  1. Arrives at the doorstep, package in hand, often in bad weather, and hands over the package.
+  2. Opens the phone's messaging app instead of RouteLogic.
+  3. Types or dictates a message to the dispatcher identifying the stop and confirming delivery.
+  4. Sends it and moves to the next stop.
+  5. The dispatcher must read the message and update the record, or leave it unrecorded (unverified; the data doesn't say which).
+- **Core frustration, where the process feels most "broken":** The user has to dig into menus to find what he needs to do, so he uses an external system which isn't necessarily faster but feels more familiar.
+- **The evidence, a quote or behavior from the research:** *"To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead."* (UXR-01)
+- **Journey map, a shareable link or the map file you committed:** [`journey-map.html`](journey-map.html) · live: https://rage-cat.github.io/pm-final-project/02-discovery/journey-map.html
+
+## Future-state journey (Strategy: strip and accelerate)
+
+Each bullet is Action → Benefit.
+
+1. **Start of shift:** Open the app → today's route is on the first screen, so no screenshots or paper needed.
+2. **On the road:** Receive a route-change alert → see what changed and tap once, so no WhatsApp or calls (B6).
+3. **At the doorstep:** Tap one big Delivered button on the stop card → done in seconds, hands full, no texting.
+4. **Next stop:** The next stop opens automatically → dispatch sees progress live, with no messages to read or re-key.
+
+## Three competitive advantages over the manual workaround
+
+1. **Faster than a text.** One tap replaces opening a messaging app, typing and sending, so the app is no longer the slower choice.
+2. **One source of truth.** Dispatch sees delivery and route changes in the system, so nobody reads messages or re-keys records.
+3. **Works with hands full.** A large single action works at a doorstep in the rain, where menus and typing don't.
+
+**Biggest opportunity gap:** drivers abandon the app at the delivery confirmation, the most frequent action of the day, because the workaround feels more familiar than the three screens in the way.
+
+**Evidence status:** the future-state steps are design proposals based on UXR-01, UXR-02, UXR-06, UXR-12, BUG-2044, BUG-2055 and BUG-2079. They have not been tested with drivers. Stage 2 is B6 (see `04-roadmap/prd-and-prototype.md`).
