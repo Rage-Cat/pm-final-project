@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B6 Driver Alerts · GTM strategy and success dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f4f6fb;color:#1c2333}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}
+h1{margin:0 0 4px;font-size:26px}
+.sub{color:#5a6478;margin:0 0 22px}
+h2{font-size:18px;margin:28px 0 12px;border-left:5px solid #7b4dff;padding-left:10px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card h3{margin:0 0 8px;font-size:15px}
+.pill{display:inline-block;background:#e9e1ff;color:#4b27b8;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600;margin-right:4px}
+.pill.o{background:#dff3e6;color:#1d6b3a}
+.big{font-size:30px;font-weight:700;color:#4b27b8}
+.small{font-size:13px;color:#5a6478}
+.tl{display:grid;grid-template-columns:4fr 2fr 6fr;gap:6px}
+.ph{border-radius:8px;padding:12px;color:#fff;font-size:13px}
+.ph b{display:block;font-size:15px;margin-bottom:4px}
+.p1{background:#7b4dff}.p2{background:#ff8a3d}.p3{background:#1d9a6c}
+.weeks{display:grid;grid-template-columns:4fr 2fr 6fr;font-size:12px;color:#5a6478;margin:4px 0 6px;text-align:center}
+.bar{height:14px;border-radius:7px;background:#e6e9f2;overflow:hidden;margin:6px 0 4px}
+.bar span{display:block;height:100%}
+.lbl{display:flex;justify-content:space-between;font-size:12px;color:#5a6478}
+.flow{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.step{flex:1;min-width:150px;background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:13px}
+.step b{display:block;margin-bottom:4px}
+.arrow{align-self:center;font-size:22px;color:#7b4dff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #e6e9f2;vertical-align:top}
+th{color:#5a6478;font-weight:600}
+.note{font-size:12px;color:#5a6478;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>B6 Driver Alert Notifications · Launch plan</h1>
+<p class="sub">RouteLogic Velocity · Goal: <b>engagement</b> · Size: <b>M (targeted)</b> · No paid spend</p>
+
+<div class="grid g4">
+  <div class="card"><div class="big">8-15 min</div><div class="small">for a route change to reach a driver (BUG-2044)</div></div>
+  <div class="card"><div class="big">+18 → −12</div><div class="small">coordinator NPS over 2 years</div></div>
+  <div class="card"><div class="big">31 min</div><div class="small">lost a day to manual workarounds (was about 9)</div></div>
+  <div class="card"><div class="big">4 of 5</div><div class="small">churned accounts cited complexity</div></div>
+</div>
+
+<h2>GTM strategy</h2>
+<div class="flow">
+  <div class="step"><b>1 · Goal</b>Drivers act on route alerts instead of WhatsApp, calls and paper.</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>2 · Audience</b><span class="pill">Primary</span> drivers on 3 pilot accounts<br><span class="pill o">Secondary</span> their dispatchers</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>3 · Channels (all owned)</b>Dispatcher huddles and CS briefings · Shift-start driver huddle and first alert · Release notes and demo</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>4 · Decide</b>Go/no-go at week 5: scale, pivot or stop</div>
+</div>
+
+<h2>Launch gates (before week 1)</h2>
+<div class="card">
+<table>
+<tr><th></th><th>Gate</th><th>Owner</th></tr>
+<tr><td>☐</td><td>Delivery log live: records when dispatch sends a change and when the driver acknowledges it</td><td>Engineering lead</td></tr>
+<tr><td>☐</td><td>3 pilot accounts agreed to take part and to send route changes in-app</td><td>CS manager</td></tr>
+<tr><td>☐</td><td>Push notifications tested on driver phones (permissions, battery settings)</td><td>Engineering lead</td></tr>
+<tr><td>☐</td><td>Dispatcher brief, driver tip and Support FAQ with escalation path ready</td><td>Support lead</td></tr>
+</table>
+</div>
+
+<h2>Channels and owners</h2>
+<div class="grid g3">
+  <div class="card"><h3>Dispatcher huddles and CS briefings</h3><span class="pill">Owned</span><p class="small">Dispatchers decide whether WhatsApp stays the real system.<br><b>Owner:</b> CS manager · week 1</p></div>
+  <div class="card"><h3>Shift-start driver huddle and first alert</h3><span class="pill">Owned</span><p class="small">Reaches drivers where they are. The first alert explains itself.<br><b>Owner:</b> CS manager with dispatchers</p></div>
+  <div class="card"><h3>Release notes and 60-second demo</h3><span class="pill">Owned</span><p class="small">Sales support for account managers and buyers.<br><b>Owner:</b> PM · reuses the prototype</p></div>
+</div>
+
+<h2>Timeline</h2>
+<div class="weeks"><div>Weeks 1-4</div><div>Weeks 5-6</div><div>Weeks 7-12</div></div>
+<div class="tl">
+  <div class="ph p1"><b>Phase 1 · Beta</b>3 pilot accounts, drivers only. Measure baselines in weeks 1-2.</div>
+  <div class="ph p2"><b>Phase 2 · Launch</b>Go/no-go, then roll out.</div>
+  <div class="ph p3"><b>Phase 3 · Post-launch</b>Weekly review. Decide on compliance-flag alerts and the dispatcher acknowledged view.</div>
+</div>
+
+<h2>Success dashboard</h2>
+<p class="small">Targets and baselines from the plan. No pilot data yet, so the "now" values are blank until week 1.</p>
+<div class="grid g4">
+  <div class="card">
+    <h3>Median time to acknowledge</h3>
+    <div class="big">&lt; 1 min</div>
+    <div class="bar"><span style="width:6%;background:#1d9a6c"></span></div>
+    <div class="lbl"><span>Target: under 1 min</span><span>Baseline 8-15 min</span></div>
+    <p class="small">Input (leading). Source: BUG-2044.</p>
+  </div>
+  <div class="card">
+    <h3>Acknowledged within 2 min</h3>
+    <div class="big">≥ 80%</div>
+    <div class="bar"><span style="width:80%;background:#7b4dff"></span></div>
+    <div class="lbl"><span>Target: 80%+</span><span>Baseline: weeks 1-2</span></div>
+    <p class="small">Input (leading).</p>
+  </div>
+  <div class="card">
+    <h3>Changes still on WhatsApp/calls</h3>
+    <div class="big">−50%</div>
+    <div class="bar"><span style="width:50%;background:#ff8a3d"></span></div>
+    <div class="lbl"><span>Target: half of baseline</span><span>By week 8</span></div>
+    <p class="small">Output (lagging). Baseline: weeks 1-2.</p>
+  </div>
+  <div class="card">
+    <h3>Alert dismissal rate</h3>
+    <div class="big">≤ 20%</div>
+    <div class="bar"><span style="width:20%;background:#d94a4a"></span></div>
+    <div class="lbl"><span>Guardrail: do not cross</span><span>Weeks 1-12</span></div>
+    <p class="small">Stop if over 35%.</p>
+  </div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h3>Median time to acknowledge, by week (fill in from the delivery log)</h3>
+<svg viewBox="0 0 640 220" width="100%" role="img" aria-label="Weekly median time to acknowledge chart, empty until the pilot">
+  <rect x="50" y="10" width="570" height="170" fill="#fff" stroke="#e6e9f2"/>
+  <rect x="50" y="10" width="570" height="73" fill="#ffe9e0"/>
+  <text x="56" y="26" font-size="11" fill="#b4531f">Baseline range: 8-15 min</text>
+  <line x1="50" y1="162" x2="620" y2="162" stroke="#1d9a6c" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="56" y="156" font-size="11" fill="#1d6b3a">Target: under 1 min</text>
+  <line x1="50" y1="152" x2="620" y2="152" stroke="#7b4dff" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="430" y="146" font-size="11" fill="#4b27b8">Go/no-go: under 2 min</text>
+  <line x1="302" y1="10" x2="302" y2="180" stroke="#7b4dff" stroke-width="1"/>
+  <text x="306" y="26" font-size="11" fill="#4b27b8">Week 4 pilot ends</text>
+  <text x="14" y="18" font-size="11" fill="#5a6478">15</text>
+  <text x="20" y="100" font-size="11" fill="#5a6478">8</text>
+  <text x="24" y="180" font-size="11" fill="#5a6478">0</text>
+  <g font-size="11" fill="#5a6478" text-anchor="middle">
+    <text x="73" y="198">1</text><text x="121" y="198">2</text><text x="168" y="198">3</text><text x="216" y="198">4</text><text x="263" y="198">5</text><text x="311" y="198">6</text><text x="358" y="198">7</text><text x="406" y="198">8</text><text x="453" y="198">9</text><text x="501" y="198">10</text><text x="548" y="198">11</text><text x="596" y="198">12</text>
+  </g>
+  <text x="335" y="214" font-size="11" fill="#5a6478" text-anchor="middle">Week</text>
+</svg>
+<p class="small">Minutes (0-15). No pilot data yet.</p>
+</div>
+
+<h2>Go/no-go and bad signals</h2>
+<div class="card">
+<table>
+<tr><th>Decision</th><th>Rule</th></tr>
+<tr><td><b>Scale</b></td><td>Median under 2 min, 70%+ acknowledged within 2 min, dismissal under 35%</td></tr>
+<tr><td><b>Pivot</b></td><td>Acknowledgement is fast but WhatsApp use doesn't fall</td></tr>
+<tr><td><b>Stop</b></td><td>Dismissal over 35%. Rollback: switch alerts off per account.</td></tr>
+</table>
+<br>
+<table>
+<tr><th>Bad signal</th><th>Trigger</th><th>Action</th></tr>
+<tr><td>Fast acknowledgement, WhatsApp unchanged</td><td>WhatsApp share down less than 20% at week 4</td><td>Dispatcher huddle; send changes in-app only</td></tr>
+<tr><td>Alert noise</td><td>Dismissal over 20% for 2 weeks</td><td>Batch or trim alert types</td></tr>
+<tr><td>One account lagging</td><td>Under half the pilot average at week 3</td><td>CS visit to that account</td></tr>
+</table>
+</div>
+<h2>Risks and mitigations</h2>
+<div class="grid g3">
+  <div class="card"><h3>Pushes don't arrive</h3><p class="small">Notification permissions or battery settings block alerts on drivers' phones.<br><b>Mitigation:</b> test on real devices before week 1; Support escalation path.</p></div>
+  <div class="card"><h3>Alert fatigue</h3><p class="small">Drivers learn to ignore alerts and dismissal rises.<br><b>Mitigation:</b> guardrail at 20%; batch or trim alert types if over for 2 weeks.</p></div>
+  <div class="card"><h3>Dispatchers keep using WhatsApp</h3><p class="small">Drivers tap, but dispatch still messages, so the workaround survives.<br><b>Mitigation:</b> dispatcher huddles; ask accounts to send changes in-app only.</p></div>
+</div>
+
+<p class="note">Targets and thresholds are proposals, not from data. The only measured baseline is the 8-15 minute lag (BUG-2044). Full plan: gtm-and-dashboard.md.</p>
+</div>
+</body>
+</html>
