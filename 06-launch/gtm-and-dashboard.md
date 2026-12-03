@@ -7,48 +7,68 @@
 ## Go-to-market summary
 
 **Feature:** B6 Driver Alert Notifications (RouteLogic Velocity): a push alert when dispatch changes a driver's route, showing what changed, with one-tap acknowledge.
-**Persona:** Diego, the frontline driver, who works around the app with WhatsApp, texts and paper manifests.
-**Launch size:** **M (targeted).** It touches one role (drivers) inside existing accounts, so it needs a staged rollout and enablement, not a market-wide campaign. Silence would risk drivers ignoring the alerts and dispatchers still using WhatsApp.
-**Launch or release?** A launch, because it only works if dispatchers also change their habit.
 
-**Goal: engagement.** The feature lives inside the existing product, so the aim is for drivers to act on alerts, not to create awareness.
-**Audience:** drivers and dispatchers on the 3 pilot enterprise accounts, then the rest of the enterprise base.
+**Goal: engagement.** The problem is behaviour, not awareness: drivers already have the app but use WhatsApp, calls and paper instead. The aim is for drivers to act on alerts.
 
-| Channel | Type | Why it reaches the audience |
+**Audience**
+- **Primary:** drivers like Diego who receive route reassignments, on the 3 pilot enterprise accounts.
+- **Secondary:** those accounts' dispatchers, who decide whether changes go out in-app or on WhatsApp.
+- After go/no-go: all enterprise accounts.
+
+**Launch tier: M (targeted).** Reach is drivers and dispatchers on enterprise accounts. Revenue impact is retention, not new sales: 4 of 5 churned accounts cited complexity, and coordinator NPS fell from +18 to -12. That alerts alone move churn is not proven. Silence would risk drivers ignoring alerts and dispatchers staying on WhatsApp. No press or events. It is a launch, not a release, because it only works if dispatch changes its habit.
+
+**Channels (all owned, no paid spend)**
+1. **Dispatcher huddles and Customer Success account briefings** (owned): dispatchers decide whether WhatsApp stays the real system.
+2. **Shift-start driver huddle, led by the dispatcher, plus a self-explanatory first alert** (owned): reaches drivers where they are. A first-run message only reaches them once they open the app.
+3. **Release notes and a 60-second demo video from the prototype** (owned): a sales-support asset for account managers and buyers, not an adoption channel.
+
+**Enablement and assets**
+- CS/Support: a one-page "what changes for dispatchers" brief, and an FAQ (what an alert looks like, what to do if you miss one, how to stop WhatsApp reporting).
+- Support: an escalation path for late or missing alerts.
+- Drivers: a short in-app tip and a "what if I miss an alert" answer.
+- Demo video and release notes.
+
+**Ownership** (named individuals to confirm before sign-off; each has a date)
+
+| Activity | Owner | Due |
 |---|---|---|
-| In-app first-run message and alert onboarding | Owned | Drivers are in the app daily. |
-| Customer Success account briefings and dispatcher huddles | Owned | Dispatchers decide whether WhatsApp stays the "real system". |
-| Release notes and a short demo video (the prototype) | Owned | Gives account managers something to show enterprise buyers. |
+| Plan, metrics, go/no-go decision | PM (me) | Go/no-go at week 5 |
+| Alert build and delivery log (launch gate) | Engineering lead [name] | Before week 1 |
+| Pilot account opt-in and briefings | CS manager [name] | Week 1 |
+| Weekly metric review | PM (me) | Every Monday |
+| Support FAQ and escalation path | Support lead [name] | Before week 1 |
 
-**Enablement and assets:** a one-page "what changes for dispatchers" brief for CS and Support, a 60-second demo using the live prototype, and an FAQ (what an alert looks like, what to do if you miss one, how to turn WhatsApp reporting off).
-
-**Ownership** (named individuals still to confirm with the team):
-
-| Activity | Owner |
-|---|---|
-| Plan, metrics and go/no-go decision | Product manager (me) |
-| Alert build, delivery log | Engineering lead (name to confirm) |
-| Dispatcher briefings and pilot accounts | Customer Success manager (name to confirm) |
-| Support FAQ | Support lead (name to confirm) |
-
-**Budget and gaps:** no paid spend. Extra cost: engineering time for the delivery log and the dispatcher dashboard "acknowledged" status (BUG-2072, currently a Could). No dedicated video or design resource, so the demo reuses the prototype.
+**Budget and gaps**
+- No paid spend.
+- Engineering time for the delivery log, which is a **launch gate**: without it the headline metric can't be measured.
+- Dispatcher "acknowledged" view (BUG-2072, currently a Could).
+- No design resource, so the demo reuses the prototype.
+- To confirm before launch: pilot accounts have opted in, and phone notification permissions and battery settings don't block pushes.
 
 **Timeline**
-1. **Phase 1, beta (weeks 1-4):** 3 pilot accounts, drivers only. Measure the baseline lag first. This is the pilot in `03-analytics/hypothesis-and-metrics.md`.
-2. **Phase 2, launch (week 5-6):** go/no-go. If it passes, release to all enterprise accounts with CS briefings, release notes and the demo.
-3. **Phase 3, post-launch (weeks 7-12):** weekly metric review, dispatcher feedback, then decide on compliance-flag alerts (Should) and the dispatcher "acknowledged" view (Could).
+1. **Phase 1, beta (weeks 1-4):** 3 pilot accounts, drivers only. Measure the baselines in weeks 1-2.
+2. **Phase 2, launch (weeks 5-6):** go/no-go, then roll out to all enterprise accounts with briefings, release notes and demo.
+3. **Phase 3, post-launch (weeks 7-12):** weekly review, then decide on compliance-flag alerts and the dispatcher acknowledged view.
 
-**Most likely post-launch decision:** iterate. Double down if the median time to acknowledge is under 2 minutes and use of WhatsApp/calls falls; pivot if acknowledgement is fast but the workarounds stay; stop if the dismissal rate passes 35%.
+**Go/no-go criteria:** scale if the median is under 2 minutes, 70% or more of changes are acknowledged within 2 minutes, and dismissal is under 35%. Pivot if acknowledgement is fast but WhatsApp use doesn't fall. Stop if dismissal exceeds 35%. Rollback: switch the alert off per account and go back to the current process.
 
-**Bad signals:** high acknowledgement but unchanged WhatsApp use (drivers tap, but dispatch still messages); high dismissal (alert noise); low adoption on one account (dispatcher didn't change habit).
+**Most likely post-launch decision:** iterate.
 
-**Evidence status:** the M5 experiment plan is not yet written, so there are no experiment results. The targets below are proposals, and the only measured baseline is the 8-15 minute lag (BUG-2044).
+**Evidence status:** the M5 experiment plan is not yet written, so there are no experiment results. Targets and thresholds are proposals; the only measured baseline is the 8-15 minute lag (BUG-2044).
 
 ## Success dashboard
 
 | KPI | Baseline | Target | Measurement window |
 |---|---|---|---|
-| Median time from reassignment to driver acknowledgement | 8-15 min (BUG-2044) | Under 1 min | 4-week pilot, then weekly |
-| Share of route changes acknowledged within 2 min | Not measured yet (pilot baseline) | 80% or more | 4-week pilot |
-| Share of route changes still handled by WhatsApp, calls or texts | Not measured yet (pilot baseline) | Falling through the pilot | Weeks 1-12 |
+| Median time from reassignment to driver acknowledgement | 8-15 min (BUG-2044) | Under 1 min | By week 4, then weekly |
+| Share of route changes acknowledged within 2 min | Measure in weeks 1-2 | 80% or more | Week 4 |
+| Share of route changes still handled by WhatsApp, calls or texts | Measure in weeks 1-2 | Down 50% from baseline | Week 8 |
 | Alert dismissal rate (guardrail) | n/a | 20% or lower | Weeks 1-12 |
+
+## Bad signals and responses
+
+| Bad signal | Trigger | Action |
+|---|---|---|
+| Fast acknowledgement, WhatsApp unchanged | WhatsApp share down less than 20% at week 4 | Dispatcher huddle; ask the account to send changes in-app only |
+| Alert noise | Dismissal over 20% for 2 weeks | Batch or trim alert types |
+| One account lagging | Acknowledgement under half the pilot average at week 3 | CS visit to that account |
