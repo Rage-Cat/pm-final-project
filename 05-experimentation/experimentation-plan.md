@@ -12,7 +12,7 @@ B6 Driver Alert Notifications is validated with a 4-week pilot in 3 enterprise a
 | Element | Detail |
 |---|---|
 | Hypothesis under test | We believe push alerts on route changes (with what changed and one-tap acknowledge) for frontline drivers like Diego will result in drivers working from the current route in the app, measured by 80% or more of route changes acknowledged within 2 minutes, and a median time to acknowledge under 1 minute (from 8-15 minutes, BUG-2044), within 4 weeks. We will protect the alert dismissal rate (20% or lower) throughout. |
-| Experiment design | Pilot with before-and-after measurement: 3 pilot accounts, 2 weeks of baseline logging (no alerts), then B6 on for 4 weeks. Same drivers, same dispatchers, so no split is needed. If other enterprise accounts do not get B6 in the same weeks, track the same metrics there as a comparison. |
+| Experiment design | Pilot with before-and-after measurement: 3 pilot accounts, 1 week of baseline logging before the pilot (week 0, alerts off), then B6 on for the 4-week pilot (weeks 1-4). Same drivers, same dispatchers, so no split is needed. If other enterprise accounts do not get B6 in the same weeks, track the same metrics there as a comparison. |
 | Primary metric | Share of route changes acknowledged within 2 minutes. The median time from reassignment to acknowledgement (target under 1 minute) is read alongside it. |
 | Guardrail metric | Alert dismissal rate at or below 20%. |
 | Decision rule (ship / kill / pivot) | See Shipping criteria. Fixed before launch. |
@@ -24,11 +24,11 @@ B6 Driver Alert Notifications is validated with a 4-week pilot in 3 enterprise a
 | Feature | B6 Driver Alert Notifications (Must scope: push alert, what changed, one-tap acknowledge) |
 | Persona | Diego, the frontline driver (plus the dispatchers who message him) |
 | Expected outcome | Drivers act on route changes in the app, not via WhatsApp, calls or paper |
-| Baseline | Not measured yet. Measured in the 2 weeks before alerts go on, from the delivery log. The only known figure is the 8-15 minute lag (BUG-2044) |
+| Baseline | Not measured yet. Measured in week 0, before alerts go on, from the delivery log (change timestamps) and a dispatcher tally of WhatsApp and call handling. Time to acknowledge can't be logged without alerts, so it is estimated from the tally. The only known figure is the 8-15 minute lag (BUG-2044) |
 | Guardrail and boundary | Dismissal rate 20% or lower. Investigate above 20%, kill above 35% |
 | Secondary (read, not decided on) | Share of changes still handled by WhatsApp, calls or texts (dispatcher tally) |
-| Duration | 2 weeks baseline, then 4 weeks with B6. Covers at least two full weekly cycles |
-| Read date | Last day of week 4 with B6 |
+| Duration | Week 0 baseline, then 4 weeks with B6 (weeks 1-4). Covers at least two full weekly cycles |
+| Read date | Last day of week 4, feeding the go/no-go at week 5 |
 | Segments | Account, depot, change type (added, moved, removed stop), device and signal quality |
 
 ## Before and after
@@ -46,6 +46,8 @@ B6 Driver Alert Notifications is validated with a 4-week pilot in 3 enterprise a
 | **Kill** | No improvement on the baseline, or dismissal above 35% | Stop B6, record the learning, move to the next bet (for example Compliance, drivers' reddest CSAT cell at 2.8) |
 
 No early decisions: read the results on the read date, not before.
+
+**Targets versus thresholds:** the KPI targets in the GTM dashboard (under 1 min median, 80% within 2 min) are what we aim for. The ship thresholds above (under 2 min median, 70% within 2 min) are the minimum that justifies a rollout.
 
 ## Risks and limits
 

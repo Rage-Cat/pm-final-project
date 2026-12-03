@@ -61,7 +61,7 @@ Common thread: every workaround replaces a core action (complete, route, confirm
 ## Gaps to Note
 - The hook and value proposition focus on complexity and slowness. The data also shows reliability and sync problems (crashes, offline failure, 8–15 min reassignment lag) that drive the same workarounds. If Velocity is scoped to UX only, those stability issues remain exposed to the competitor narrative, so this should be a deliberate scope decision.
 - The data shows one account evaluating a competitor, not a competitor "attacking our reputation". The hook is worded as a risk for that reason.
-- No quantified data exists on churn, ARR at risk, or the number of accounts affected. The map would be stronger with those figures.
+- This map was built before the Module 3 data. That data now adds some figures (4 of 5 accounts cite complexity as a churn reason; coordinator NPS +18 to -12; 31 min a day lost to workarounds), but there is still no ARR-at-risk figure.
 
 ## Reflections
 
