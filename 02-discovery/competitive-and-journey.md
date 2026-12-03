@@ -8,7 +8,7 @@
 
 - **Role, who are you solving for?:** Diego, the frontline driver.
 - **Goal, what is this user ultimately trying to achieve?:** Confirm each delivery quickly and move on to the next stop without fighting the app.
-- **Friction, the main barrier (moment of misery) stopping them:** *"To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead."* Core actions are buried under accumulated features (BUG-2055, BUG-2079), so he abandons the app for a text message.
+- **Friction, the main barrier (moment of misery) stopping them:** "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead." Core actions are buried under accumulated features (BUG-2055, BUG-2079), so he abandons the app for a text message.
 - **External tools the user is forced to use:**
   - **Evidenced:** SMS/text messages to his dispatcher in place of marking stops delivered in the app (UXR-01).
   - **Adjacent behaviors from the same driver population:** paper manifests carried "just in case" (UXR-12), morning route screenshots (UXR-06), and a WhatsApp group as the "real system" on the dispatch side (UXR-02).
@@ -19,8 +19,8 @@
   4. Sends it and moves to the next stop.
   5. The dispatcher must read the message and update the record, or leave it unrecorded (unverified; the data doesn't say which).
 - **Core frustration, where the process feels most "broken":** The user has to dig into menus to find what he needs to do, so he uses an external system which isn't necessarily faster but feels more familiar.
-- **The evidence, a quote or behavior from the research:** *"To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead."* (UXR-01)
-- **Journey map, a shareable link or the map file you committed:** [`journey-map.html`](journey-map.html) · live: https://rage-cat.github.io/pm-final-project/02-discovery/journey-map.html
+- **The evidence, a quote or behavior from the research:** "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead." (UXR-01)
+- **Journey map, a shareable link or the map file you committed:** [journey map](https://rage-cat.github.io/pm-final-project/02-discovery/journey-map.html)
 
 ## Future-state journey (Strategy: strip and accelerate)
 
