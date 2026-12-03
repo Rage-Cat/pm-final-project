@@ -8,6 +8,10 @@
 
 _The biggest technical or strategic challenge you faced while developing your product concept._
 
+- **Choosing B6 over the biggest pain.** Diego's biggest pain is the three-screen delivery confirmation, but the thing I could measure best was the 8-15 minute reassignment lag (BUG-2044). I chose B6 Driver Alert Notifications because it has the clearest baseline, and I treated delivery confirmation as the next bet.
+- **Many numbers are my proposals, not data.** The KPI targets, ship thresholds, kill rule and week 0 baseline are my own estimates, so I labelled them as proposals in the files instead of presenting them as findings.
+- **Feeling steered towards the coordinators.** The course data pointed me towards building for the coordinators rather than the delivery driver. I stuck with the driver because that is the point that makes the most sense to work with, but the driver evidence is thinner (the journey map stages are untested proposals). In reality I would gather more data on the driver and his experience first, so my proposals had data behind them.
+
 _____
 
 ## Key learnings
