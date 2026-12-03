@@ -18,7 +18,7 @@
 ## Responses
 
 - **Feature with no strategic answer (why is this a 12-week priority?):** The Shift Scheduling Module for drivers. Only 15% of drivers use it and their CSAT for scheduling is 1.9, and nothing in the research ties it to the frontline's core actions or to the churn risk.
-- **Feature that looks "correct" but has zero strategic weight:** AI Predictive ETAs. It is a headline feature that looks right for a modern fleet suite, but only 11% of drivers use it, its CSAT is 2.1, and no user research asked for it. Drivers rank core-action speed above new features (UXR-12).
+- **Feature that looks "correct" but has zero strategic weight:** AI Predictive ETAs. It is a headline feature that looks right for a modern fleet suite, but only 11% of drivers use it, its CSAT is 2.1, and no user research asked for it. Drivers rank core-action speed above new features (UXR-12). This is why B7 (Contextual AI ETA Display) sits in NEXT, not NOW. It only becomes worth building after B6 fixes the reassignment lag, because an ETA is only as good as the data behind it.
 - **V3 vs your Step 1 baseline — what changed, and was it your PM knowledge that forced usefulness?:** Honestly I think that for the most part, adding more description is better, but some points are also just exactly the same as V1 but with more words, which isn't always a good thing. A balance is important.
 
 _The first two answers use the Module 3 feature-adoption and CSAT snapshots plus UXR-12. They are my reading of that data, not a finding from the Module 1 exercise._
