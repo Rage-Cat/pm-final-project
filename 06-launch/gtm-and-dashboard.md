@@ -44,11 +44,11 @@
 - No paid spend.
 - Engineering time for the delivery log, which is a **launch gate**: without it the headline metric can't be measured.
 - Dispatcher "acknowledged" view (BUG-2072, currently a Could).
-- No design resource, so the demo reuses the prototype.
+- No spare design resource for the video (the team's designer is on the build), so the demo reuses the prototype.
 - To confirm before launch: pilot accounts have agreed to take part and send route changes in-app, and phone notification permissions and battery settings don't block pushes.
 
 **Timeline**
-1. **Phase 1, beta (weeks 1-4):** 3 pilot accounts, drivers only. Measure the baselines in weeks 1-2.
+1. **Phase 1, beta (weeks 1-4):** 3 pilot accounts, drivers only. Baselines are logged in week 0, before alerts go on (alerts off).
 2. **Phase 2, launch (weeks 5-6):** go/no-go, then roll out to all enterprise accounts with briefings, release notes and demo.
 3. **Phase 3, post-launch (weeks 7-12):** weekly review, then decide on compliance-flag alerts and the dispatcher acknowledged view.
 
@@ -56,15 +56,15 @@
 
 **Most likely post-launch decision:** iterate.
 
-**Evidence status:** the M5 experiment plan is not yet written, so there are no experiment results. Targets and thresholds are proposals; the only measured baseline is the 8-15 minute lag (BUG-2044).
+**Evidence status:** the pilot is designed in `05-experimentation/experimentation-plan.md` but hasn't run, so there are no results yet. The KPI targets below are what we aim for; the go/no-go thresholds are the minimum for rollout. Targets and thresholds are proposals; the only measured baseline is the 8-15 minute lag (BUG-2044).
 
 ## Success dashboard
 
 | KPI | Baseline | Target | Measurement window |
 |---|---|---|---|
 | Median time from reassignment to driver acknowledgement | 8-15 min (BUG-2044) | Under 1 min | By week 4, then weekly |
-| Share of route changes acknowledged within 2 min | Measure in weeks 1-2 | 80% or more | Week 4 |
-| Share of route changes still handled by WhatsApp, calls or texts | Measure in weeks 1-2 | Down 50% from baseline | Week 8 |
+| Share of route changes acknowledged within 2 min | Measure in week 0 | 80% or more | Week 4 |
+| Share of route changes still handled by WhatsApp, calls or texts | Measure in week 0 | Down 50% from baseline | Week 8 |
 | Alert dismissal rate (guardrail) | n/a | 20% or lower | Weeks 1-12 |
 
 ## Bad signals and responses
