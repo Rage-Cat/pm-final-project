@@ -4,23 +4,24 @@
 > Do the lab in the **Module 1 · Exercise 1 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
 > It's the discovery groundwork behind your `problem-hook.md`.
 
-## Responses
+## Water Tracker Practice
 
-- **Feature with no strategic answer (why is this a 12-week priority?):** _(not filled in)_
-- **Feature that looks "correct" but has zero strategic weight:** _(not filled in)_
-- **V3 vs your Step 1 baseline — what changed, and was it your PM knowledge that forced usefulness?:** _(not filled in)_
-
-----------
-
-# Strategic Discovery Map (Module 1)
-
-## Responses
 - **Write one feature from the map that, if an engineer asked “why is this a priority for our 12-week roadmap?”, you honestly could not give a strategic answer for.:** glass/bottle amounts
 - **Write one feature that looks “correct” for the app but has zero strategic weight, you have no idea if it helps the company make money or whether a single user actually asked for it.:** smart bottle sync
 - **Compare V3 to your Step 1 baseline. What changed, and is the output objectively better, did the AI get smarter, or did your added PM knowledge (JTBD, effort/impact, retention) force it to be useful?:** Honestly I think that for the most part, adding more description is better but some points are also just exactly the same as V1 but with more words... which isn't always a good thing. A balance is important.
 - **Key takeaway: how does this prove the PM’s role is to think while the AI’s role is to execute?:** Critical thinking around a topic is still important, AI is a support to handle massive amounts of data but we still need to ask the right questions.
 
 ----------
+
+# RouteLogic "Velocity"
+
+## Responses
+
+- **Feature with no strategic answer (why is this a 12-week priority?):** The Shift Scheduling Module for drivers. Only 15% of drivers use it and their CSAT for scheduling is 1.9, and nothing in the research ties it to the frontline's core actions or to the churn risk.
+- **Feature that looks "correct" but has zero strategic weight:** AI Predictive ETAs. It is a headline feature that looks right for a modern fleet suite, but only 11% of drivers use it, its CSAT is 2.1, and no user research asked for it. Drivers rank core-action speed above new features (UXR-12).
+- **V3 vs your Step 1 baseline — what changed, and was it your PM knowledge that forced usefulness?:** Honestly I think that for the most part, adding more description is better, but some points are also just exactly the same as V1 but with more words, which isn't always a good thing. A balance is important.
+
+_The first two answers use the Module 3 feature-adoption and CSAT snapshots plus UXR-12. They are my reading of that data, not a finding from the Module 1 exercise._
 
 # Strategic Map: RouteLogic "Velocity"
 
@@ -61,3 +62,8 @@ Common thread: every workaround replaces a core action (complete, route, confirm
 - The hook and value proposition focus on complexity and slowness. The data also shows reliability and sync problems (crashes, offline failure, 8–15 min reassignment lag) that drive the same workarounds. If Velocity is scoped to UX only, those stability issues remain exposed to the competitor narrative, so this should be a deliberate scope decision.
 - The data shows one account evaluating a competitor, not a competitor "attacking our reputation". The hook is worded as a risk for that reason.
 - No quantified data exists on churn, ARR at risk, or the number of accounts affected. The map would be stronger with those figures.
+
+## Reflections
+
+- **V3 vs the Step 1 baseline:** Honestly I think that for the most part, adding more description is better, but some points are also just exactly the same as V1 but with more words, which isn't always a good thing. A balance is important.
+- **Key takeaway, the PM thinks while the AI executes:** Critical thinking around a topic is still important. AI is a support to handle massive amounts of data, but we still need to ask the right questions.
