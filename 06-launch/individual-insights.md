@@ -27,6 +27,6 @@ _____
 _Your main "aha" moment during the project process._
 
 - **Taps aren't success.** A feature isn't a win just because people use it. Drivers could tap "acknowledge" without the alert actually helping, so I added a dismissal guardrail (kill if dismissal goes above 35%) next to the acknowledgement metrics.
-- **Measure the baseline first.** Without a baseline logged before launch (week 0, alerts off), I can't prove B6 changed anything. The time-to-acknowledge baseline has to be measured, or at least tallied by dispatchers, before the pilot starts.
+- **Measure the baseline first.** Without a baseline logged before launch (week 0, alerts off), I can't prove B6 changed anything. The time-to-acknowledge baseline has to be measured, or at least tallied by dispatchers, before the pilot starts. I made it a funding gate: weeks 1-4 only go ahead if the week 0 baseline shows the lag is real.
 
 _____
