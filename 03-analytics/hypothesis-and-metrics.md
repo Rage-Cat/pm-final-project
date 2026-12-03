@@ -18,7 +18,7 @@ Based on driver interviews (UXR-01: drivers text dispatch instead of using the a
 | Quantitative evidence | Drivers: Live Dispatch Board 88% adoption, CSAT 4.3; Compliance CSAT 2.8; 31 min/day lost to workarounds (was ~9); coordinator NPS -12 (was +18); reassignment lag 8-15 min (BUG-2044) |
 | Persona | Diego, frontline driver: wants to confirm each delivery and move on without fighting the app; friction is that the app lags behind reality, so he uses texts and paper |
 | Problem | Drivers learn about route changes minutes late, and from dispatch's WhatsApp/calls, not the app |
-| Strategic outcome | Drivers trust the app as the source of truth, which cuts manual workarounds and reduces churn risk in enterprise accounts |
+| Strategic outcome | Drivers trust the app as the source of truth, which cuts manual workarounds and targets a driver pain linked to churn in enterprise accounts (not yet proven to move churn) |
 | Primary success metric | Median time from reassignment to acknowledgement: under 1 min |
 | Guardrail | Alert dismissal rate at or below 20% |
 | Decision window | 4 weeks, 3 accounts. Scale if the median is under 2 min and 70%+ of changes are acknowledged within 2 min; pivot if acknowledgement is fast but WhatsApp/call use doesn't fall; kill if dismissal exceeds 35% |

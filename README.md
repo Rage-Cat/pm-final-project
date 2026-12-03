@@ -26,7 +26,7 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 
 _What is your product concept, who is it for, and what's the single bet you're making?_
 
-**RouteLogic Velocity**, for Diego, the frontline driver. The bet: if a route change reaches the driver instantly, with one-tap acknowledge (B6 Driver Alert Notifications), drivers will work from the app instead of WhatsApp, calls and paper, which protects enterprise renewals.
+**RouteLogic Velocity**, for Diego, the frontline driver. The bet: if a route change reaches the driver instantly, with one-tap acknowledge (B6 Driver Alert Notifications), drivers will work from the app instead of WhatsApp, calls and paper, which targets a driver pain linked to complexity and churn (not yet proven to move renewals).
 
 ## How to submit
 
