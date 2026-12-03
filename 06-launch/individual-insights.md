@@ -18,6 +18,8 @@ _____
 
 _A few surprising discoveries or insights you gained from the course overall._
 
+- **One feature can't fix everything.** Scoping with the MoSCoW "Won't" items (sound settings, quiet hours, chat, ETA alerts, notification centre) mattered as much as the "Must" items. Saying no is what kept B6 small enough to ship and measure.
+
 _____
 
 ## Aha! moment
