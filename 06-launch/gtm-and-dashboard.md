@@ -52,7 +52,7 @@
 2. **Phase 2, launch (weeks 5-6):** go/no-go, then roll out to all enterprise accounts with briefings, release notes and demo.
 3. **Phase 3, post-launch (weeks 7-12):** weekly review, then decide on compliance-flag alerts and the dispatcher acknowledged view.
 
-**Go/no-go criteria:** scale if the median is under 2 minutes, 70% or more of changes are acknowledged within 2 minutes, and dismissal is under 35%. Pivot if acknowledgement is fast but WhatsApp use doesn't fall. Stop if dismissal exceeds 35%. Rollback: switch the alert off per account and go back to the current process.
+**Go/no-go criteria:** scale if the median is under 2 minutes, 70% or more of changes are acknowledged within 2 minutes, and dismissal is 20% or lower (between 20% and 35% means investigate first). Pivot if acknowledgement is fast but WhatsApp use doesn't fall. Stop if dismissal exceeds 35%. Rollback: switch the alert off per account and go back to the current process.
 
 **Most likely post-launch decision:** iterate.
 
