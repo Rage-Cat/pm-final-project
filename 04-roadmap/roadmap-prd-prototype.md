@@ -10,9 +10,9 @@ _Future direction, key milestones, and phased execution over time._
 
 **RouteLogic Velocity** · Team: 2 engineers + 1 designer + 1 CS lead · Persona: Diego, the frontline driver
 
-![RouteLogic Velocity roadmap](routelogic-velocity-roadmap.png)
+![RouteLogic Velocity roadmap](https://rage-cat.github.io/pm-final-project/04-roadmap/routelogic-velocity-roadmap.png)
 
-Interactive version: [routelogic-velocity-roadmap.html](routelogic-velocity-roadmap.html) (open it in a browser).
+Interactive version: [open the roadmap](https://rage-cat.github.io/pm-final-project/04-roadmap/routelogic-velocity-roadmap.html) (opens in a browser).
 
 ### NOW: Pilot (4 weeks, 3 accounts)
 - **B1 One-Click Compliance Checklist** (Major Project): delivers the most for the frontline driver persona and is worth the higher effort.
@@ -36,7 +36,7 @@ Interactive version: [routelogic-velocity-roadmap.html](routelogic-velocity-road
 
 _The key elements of your simplified PRD._
 
-**B6 Driver Alert Notifications** (details in [prd-and-prototype.md](prd-and-prototype.md))
+**B6 Driver Alert Notifications** (details in the [PRD sprint](https://github.com/Rage-Cat/pm-final-project/blob/main/04-roadmap/prd-and-prototype.md))
 - **Problem:** reassignments take 8–15 minutes to reach drivers (BUG-2044), so drivers follow stale routes.
 - **Persona:** Diego, frontline driver.
 - **Must:** push alert within seconds of a reassignment; alert shows what changed (stop, order); one-tap acknowledge with the new route visible.
@@ -48,4 +48,4 @@ _The key elements of your simplified PRD._
 
 _A visual or interactive model of your proposed solution._
 
-Interactive prototype of B6 (retro Miami theme): [open it live](https://rage-cat.github.io/pm-final-project/04-roadmap/driver-alerts-prototype.html) (source: [driver-alerts-prototype.html](driver-alerts-prototype.html)). Use the dispatcher panel to add, move or remove a stop, then act as Diego: tap the banner, press "Got it", swipe a stop right to deliver, and tap **i** for the legend.
+Interactive prototype of B6 (retro Miami theme): [open it live](https://rage-cat.github.io/pm-final-project/04-roadmap/driver-alerts-prototype.html). Use the dispatcher panel to add, move or remove a stop, then act as Diego: tap the banner, press "Got it", swipe a stop right to deliver, and tap **i** for the legend.
