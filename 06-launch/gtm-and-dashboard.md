@@ -6,6 +6,8 @@
 
 ## Go-to-market summary
 
+**Visual version:** https://rage-cat.github.io/pm-final-project/06-launch/gtm-dashboard.html
+
 **Feature:** B6 Driver Alert Notifications (RouteLogic Velocity): a push alert when dispatch changes a driver's route, showing what changed, with one-tap acknowledge.
 
 **Goal: engagement.** The problem is behaviour, not awareness: drivers already have the app but use WhatsApp, calls and paper instead. The aim is for drivers to act on alerts.
