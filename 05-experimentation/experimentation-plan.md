@@ -62,3 +62,5 @@ No early decisions: read the results on the read date, not before.
 ## Findings & decision _(after running it)_
 
 _Not run yet. To be filled in at the read date._
+
+_For illustration only, see the [hypothetical findings appendix](hypothetical-findings-appendix.md). Its numbers are invented, not real data._
