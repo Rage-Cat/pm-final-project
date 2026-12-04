@@ -17,7 +17,7 @@ Interactive version: [open the roadmap](https://rage-cat.github.io/pm-final-proj
 ### NOW: Pilot (4 weeks, 3 accounts)
 - **B6 Driver Alert Notifications** (Quick Win): solves problems from both personas. It is the only item in the pilot.
 
-**Why B6 first:** it targets the 8-15 minute reassignment lag (BUG-2044), the one driver pain with a measurable baseline and a clear owner. The three-screen delivery confirmation is Diego's biggest pain, but there is no baseline for it yet, so it is the next bet once B6 has been read out. B1 is not part of this pilot.
+**Why B6 first:** it targets the 8-15 minute reassignment lag (BUG-2044), the one driver pain with a measurable baseline and a clear owner. The three-screen delivery confirmation is Diego's biggest pain, but there is no baseline for it yet, so it is the next bet once B6 has been read out: **One swipe to deliver** (BUG-2055, High; driver quote UXR-01: "I've started just texting my dispatcher instead"). B1 is not part of this pilot.
 
 ### NEXT: GA Release (weeks 5-8)
 - **B1 One-Click Compliance Checklist** (Major Project): delivers the most for the frontline driver persona and is worth the higher effort. Scoped after the week 5 go/no-go, not built during the pilot.
