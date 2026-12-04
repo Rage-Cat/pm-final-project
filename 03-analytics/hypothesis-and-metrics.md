@@ -6,7 +6,7 @@
 
 ## Finalized product hypothesis
 
-Based on driver interviews (UXR-01: drivers text dispatch instead of using the app; UXR-02, UXR-12: WhatsApp and paper manifests) and the data (drivers' CSAT is 4.3 for Core Dispatch but 2.8 for Compliance; 31 min a day is lost to manual workarounds, up from about 9; coordinator NPS fell from +18 to -12; BUG-2044: reassignments take 8-15 minutes to reach drivers), I believe that closing the gap between a route change and the driver knowing about it, for frontline drivers like Diego, will result in drivers working from the current route in the app instead of switching to WhatsApp and calls, as measured by a 90% reduction in median time from reassignment to driver acknowledgement (from 8-15 minutes to under 1 minute). I will protect the alert dismissal rate (kept at or below 20%) and will make a go/no-go decision after a 4-week pilot with 3 accounts.
+Based on a fleet dispatcher interview (UXR-02: drivers don't see a reassigned route for ten to fifteen minutes, so dispatch keeps a WhatsApp group as the real system), the bug evidence (BUG-2044: reassignments take 8-15 minutes to reach drivers) and the data (drivers' CSAT is 4.3 for Core Dispatch but 2.8 for Compliance; 31 min a day is lost to manual workarounds, up from about 9; coordinator NPS fell from +18 to -12), plus driver behaviour that shows the same distrust of the app (UXR-01, UXR-12: texting dispatch, paper manifests), I believe that closing the gap between a route change and the driver knowing about it, for frontline drivers like Diego, will result in drivers working from the current route in the app instead of switching to WhatsApp and calls, as measured by a 90% reduction in median time from reassignment to driver acknowledgement (from 8-15 minutes to under 1 minute). I will protect the alert dismissal rate (kept at or below 20%) and will make a go/no-go decision after a 4-week pilot with 3 accounts.
 
 **Key learning (Module 1 hook to now):** my hook was "the tool is too complex and slow for frontline users". The data narrowed it: drivers already like the core dispatch board (88% use it, CSAT 4.3), so the leak is at its edges, where the board doesn't tell them the route changed.
 
@@ -14,9 +14,9 @@ Based on driver interviews (UXR-01: drivers text dispatch instead of using the a
 
 | Field | Answer |
 |---|---|
-| Qualitative evidence | "To mark a stop delivered I tap through three screens... I've started just texting my dispatcher instead." (UXR-01); fleet dispatcher: "I reassign a route and the driver doesn't see it for ten, fifteen minutes. By then they've driven the wrong way. We keep a WhatsApp group as the real system." (UXR-02) |
+| Qualitative evidence | fleet dispatcher: "I reassign a route and the driver doesn't see it for ten, fifteen minutes. By then they've driven the wrong way. We keep a WhatsApp group as the real system." (UXR-02); supporting context, driver behaviour (UXR-01, next bet B+1): "To mark a stop delivered I tap through three screens... I've started just texting my dispatcher instead." (UXR-01) |
 | Quantitative evidence | Drivers: Live Dispatch Board 88% adoption, CSAT 4.3; Compliance CSAT 2.8; 31 min/day lost to workarounds (was ~9); coordinator NPS -12 (was +18); reassignment lag 8-15 min (BUG-2044) |
-| Persona | Diego, frontline driver: wants to confirm each delivery and move on without fighting the app; friction is that the app lags behind reality, so he uses texts and paper |
+| Persona | Diego, frontline driver: wants to confirm each delivery and move on without fighting the app; friction is that the app lags behind reality, so he learns about route changes minutes late and falls back on dispatch's WhatsApp, calls and paper |
 | Problem | Drivers learn about route changes minutes late, and from dispatch's WhatsApp/calls, not the app |
 | Strategic outcome | Drivers trust the app as the source of truth, which cuts manual workarounds and targets a driver pain linked to churn in enterprise accounts (not yet proven to move churn) |
 | Primary success metric | Median time from reassignment to acknowledgement: under 1 min |
