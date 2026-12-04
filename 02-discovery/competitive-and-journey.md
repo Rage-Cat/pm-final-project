@@ -40,6 +40,6 @@ Each bullet is Action → Benefit.
 2. **One source of truth.** Dispatch sees delivery and route changes in the system, so nobody reads messages or re-keys records.
 3. **Works with hands full.** A large single action works at a doorstep in the rain, where menus and typing don't.
 
-**Biggest opportunity gap:** drivers abandon the app at the delivery confirmation, the most frequent action of the day, because the workaround feels more familiar than the three screens in the way.
+**Biggest opportunity gap:** drivers abandon the app at the delivery confirmation, the most frequent action of the day, because the workaround feels more familiar than the three screens in the way. This is the next bet after B6 (B+1 One Swipe to Deliver).
 
 **Evidence status:** the future-state steps are design proposals based on UXR-01, UXR-02, UXR-06, UXR-12, BUG-2044, BUG-2055 and BUG-2079. They have not been tested with drivers. Stage 2 is B6 (see `04-roadmap/prd-and-prototype.md`).
