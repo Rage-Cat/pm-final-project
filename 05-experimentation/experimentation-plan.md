@@ -27,7 +27,7 @@ B6 Driver Alert Notifications is validated with a 4-week pilot in 3 enterprise a
 | Baseline | Not measured yet. Measured in week 0, before alerts go on, from the delivery log (change timestamps) and a dispatcher tally of WhatsApp and call handling. Time to acknowledge can't be logged without alerts, so it is estimated from the tally. The only known figure is the 8-15 minute lag (BUG-2044) |
 | Guardrail and boundary | Dismissal rate 20% or lower. Investigate above 20%, kill above 35% |
 | Secondary (read, not decided on) | Share of changes still handled by WhatsApp, calls or texts (dispatcher tally) |
-| Funding gate | Weeks 1-4 are released only if the week 0 baseline confirms the lag is real: a median of 5 minutes or more from change to driver awareness (my proposal, set below the 8-15 minute bug range). If the lag is already shorter, alerts stay off and the effort moves to the next bet, delivery confirmation. Build the alert behind a switch during week 0, so a failed gate wastes little |
+| Funding gate | Weeks 1-4 are released only if the week 0 baseline confirms the lag is real: a median of 5 minutes or more from change to driver awareness (my proposal, set below the 8-15 minute bug range). If the lag is already shorter, alerts stay off and the effort moves to the next bet, B+1 One Swipe to Deliver (delivery confirmation). Build the alert behind a switch during week 0, so a failed gate wastes little |
 | Duration | Week 0 baseline, then 4 weeks with B6 (weeks 1-4). Covers at least two full weekly cycles |
 | Read date | Last day of week 4, feeding the go/no-go at week 5 |
 | Segments | Account, depot, change type (added, moved, removed stop), device and signal quality |
@@ -44,7 +44,7 @@ B6 Driver Alert Notifications is validated with a 4-week pilot in 3 enterprise a
 | **Ship** | Median under 2 min and 70% or more of changes acknowledged within 2 min; dismissal 20% or lower; WhatsApp and call share falling | Roll out to all enterprise accounts (GTM Phase 2). Record the learning |
 | **Iterate** | Better than baseline but under 70% acknowledged within 2 min | Extend the pilot or sharpen the alert (wording, timing). Do not ship on a feeling |
 | **Investigate** | Acknowledgement is fast but WhatsApp and call share does not fall; or dismissal is above 20%; or one account lags | Find the cause (dispatcher habit, alert noise, signal quality) before deciding. Fast acknowledgement without behaviour change means pivot the focus to dispatcher habits |
-| **Kill** | No improvement on the baseline, or dismissal above 35% | Stop B6, record the learning, move to the next bet: delivery confirmation first (Diego's biggest pain), then Compliance (drivers' reddest CSAT cell at 2.8) |
+| **Kill** | No improvement on the baseline, or dismissal above 35% | Stop B6, record the learning, move to the next bet: B+1 One Swipe to Deliver first (Diego's biggest pain), then Compliance (drivers' reddest CSAT cell at 2.8) |
 
 No early decisions: read the results on the read date, not before.
 

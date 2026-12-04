@@ -13,6 +13,6 @@
 
 **Gate:** the baseline median of 9 minutes is above the 5-minute funding gate, so weeks 1-4 went ahead.
 
-**Decision:** Go. Roll out to all enterprise accounts. The next bet is delivery confirmation (Diego's biggest pain), with B1 scoped after that.
+**Decision:** Go. Roll out to all enterprise accounts. The next bet is B+1 One Swipe to Deliver (delivery confirmation, Diego's biggest pain), with B1 scoped after that.
 
 **Caveat:** churn impact is not measured here. Four weeks cannot show it, so the claim stays "targets a driver pain linked to churn".

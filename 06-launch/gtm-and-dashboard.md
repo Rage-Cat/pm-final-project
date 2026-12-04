@@ -48,7 +48,7 @@
 - To confirm before launch: pilot accounts have agreed to take part and send route changes in-app, and phone notification permissions and battery settings don't block pushes.
 
 **Timeline**
-1. **Phase 1, beta (weeks 1-4):** 3 pilot accounts, drivers only. Baselines are logged in week 0, before alerts go on (alerts off). Funding gate: weeks 1-4 go ahead only if the week 0 baseline shows a median lag of 5 minutes or more (a proposal); otherwise the effort moves to delivery confirmation. The alert is built behind a switch during week 0, so a failed gate wastes little.
+1. **Phase 1, beta (weeks 1-4):** 3 pilot accounts, drivers only. Baselines are logged in week 0, before alerts go on (alerts off). Funding gate: weeks 1-4 go ahead only if the week 0 baseline shows a median lag of 5 minutes or more (a proposal); otherwise the effort moves to B+1 One Swipe to Deliver (delivery confirmation). The alert is built behind a switch during week 0, so a failed gate wastes little.
 2. **Phase 2, launch (weeks 5-6):** go/no-go, then roll out to all enterprise accounts with briefings, release notes and demo.
 3. **Phase 3, post-launch (weeks 7-12):** weekly review, then decide on compliance-flag alerts and the dispatcher acknowledged view.
 
