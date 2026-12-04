@@ -12,6 +12,7 @@
 - **External tools the user is forced to use:**
   - **Evidenced:** SMS/text messages to his dispatcher in place of marking stops delivered in the app (UXR-01).
   - **Adjacent behaviors from the same driver population:** paper manifests carried "just in case" (UXR-12), morning route screenshots (UXR-06), and a WhatsApp group as the "real system" on the dispatch side (UXR-02).
+  - **The dispatcher side of the same problem (UXR-02, fleet dispatcher, mid-size 3PL):** "I reassign a route and the driver doesn't see it for ten, fifteen minutes. By then they've driven the wrong way. We keep a WhatsApp group as the real system." This matches BUG-2044 (Critical): route changes take 8-15 minutes to reach drivers with no push alert, so drivers act on stale routes.
 - **The process, the 3–5 manual steps they take:**
   1. Arrives at the doorstep, package in hand, often in bad weather, and hands over the package.
   2. Opens the phone's messaging app instead of RouteLogic.
@@ -19,7 +20,9 @@
   4. Sends it and moves to the next stop.
   5. The dispatcher must read the message and update the record, or leave it unrecorded (unverified; the data doesn't say which).
 - **Core frustration, where the process feels most "broken":** The user has to dig into menus to find what he needs to do, so he uses an external system which isn't necessarily faster but feels more familiar.
-- **The evidence, a quote or behavior from the research:** "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead." (UXR-01)
+- **The evidence, a quote or behavior from the research:**
+  - Driver, on delivery confirmation (UXR-01, BUG-2055): "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead."
+  - Fleet dispatcher, on route changes (UXR-02, BUG-2044): "I reassign a route and the driver doesn't see it for ten, fifteen minutes. By then they've driven the wrong way. We keep a WhatsApp group as the real system."
 - **Journey map, a shareable link or the map file you committed:** [journey map](https://rage-cat.github.io/pm-final-project/02-discovery/journey-map.html)
 
 ## Future-state journey (Strategy: strip and accelerate)
@@ -27,7 +30,7 @@
 Each bullet is Action → Benefit.
 
 1. **Start of shift:** Open the app → today's route is on the first screen, so no screenshots or paper needed.
-2. **On the road:** Receive a route-change alert → see what changed and tap once, so no WhatsApp or calls (B6).
+2. **On the road:** Receive a route-change alert → see what changed and tap once, so no WhatsApp or calls and no driving the wrong way on a stale route (B6, UXR-02).
 3. **At the doorstep:** Tap one big Delivered button on the stop card → done in seconds, hands full, no texting.
 4. **Next stop:** The next stop opens automatically → dispatch sees progress live, with no messages to read or re-key.
 
