@@ -5,34 +5,40 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RouteLogic Velocity · Strategic map</title>
 <style>
+:root{--bg:#1b1042;--fg:#fff;--muted:rgba(255,240,250,.82);--card:rgba(27,16,66,.72);--pink:#ff5e9c;--teal:#00c2b8;--yel:#ffe66d;--org:#ff8a3d;--ink:#2d1b69}
 *{box-sizing:border-box}
-body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f4f6fb;color:#1c2333}
-.wrap{max-width:1100px;margin:0 auto;padding:24px}
-h1{margin:0 0 4px;font-size:26px}
-.sub{color:#5a6478;margin:0 0 20px}
-h2{font-size:18px;margin:28px 0 12px;border-left:5px solid #7b4dff;padding-left:10px}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;color:var(--fg);line-height:1.5;min-height:100vh;
+ background:radial-gradient(ellipse 60% 45% at 50% -10%,rgba(255,138,61,.38),transparent 70%),radial-gradient(ellipse 55% 40% at 0% 100%,rgba(0,194,184,.2),transparent 65%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(255,94,156,.22),transparent 65%),linear-gradient(180deg,#2d1b69 0,#4b1d7a 45%,#1b1042 100%) fixed}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 24px 40px}
+h1,h2,h3{text-transform:uppercase;font-style:italic;letter-spacing:.04em}
+h1{margin:0 0 6px;font-size:30px;line-height:1.1;font-weight:900;text-shadow:3px 3px 0 var(--pink),6px 6px 0 rgba(0,194,184,.6)}
+.sub{color:var(--muted);margin:0 0 20px}
+h2{font-size:18px;margin:30px 0 12px;font-weight:900;color:var(--yel);border-left:6px solid var(--pink);padding-left:12px}
+p[style]{color:var(--muted)!important}
 .grid{display:grid;gap:14px}
 .g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:13px}
-.card h3{margin:0 0 6px;font-size:15px}
+.card{--c:var(--teal);background:var(--card);border:2px solid var(--c);border-radius:14px;padding:16px;box-shadow:3px 3px 0 color-mix(in srgb,var(--c) 55%,#1b1042);font-size:13px;color:var(--muted)}
+.card h3{margin:0 0 6px;font-size:15px;color:var(--c)}
 .card ul{margin:6px 0 0;padding-left:18px}
-.tag{display:inline-block;background:#eee;border-radius:4px;padding:1px 6px;font-size:11px;color:#5a6478}
+.tag{display:inline-block;background:var(--yel);border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800;color:var(--ink)}
 .chain{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
-.step{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);border-top:5px solid #ff8a3d;font-size:13px;position:relative}
-.step:not(:last-child)::after{content:"\2192";position:absolute;right:-22px;top:42%;font-size:22px;color:#ff8a3d;font-weight:700}
-.step b{display:block;margin-bottom:4px}
-.step:nth-child(4){border-top-color:#e24a4a}
-.step:nth-child(5){border-top-color:#b3202a}
+.step{--c:var(--org);background:var(--card);border:2px solid var(--c);border-radius:14px;padding:12px;box-shadow:3px 3px 0 color-mix(in srgb,var(--c) 55%,#1b1042);font-size:13px;color:var(--muted);position:relative}
+.step:not(:last-child)::after{content:"\2192";position:absolute;right:-22px;top:42%;font-size:22px;color:var(--yel);font-weight:700}
+.step b{display:block;margin-bottom:4px;color:var(--c)}
+.step:nth-child(2){--c:var(--yel)}
+.step:nth-child(3){--c:var(--teal)}
+.step:nth-child(4){--c:var(--pink)}
+.step:nth-child(5){--c:var(--pink)}
 .inf{border-style:dashed}
 @media(max-width:900px){.chain{grid-template-columns:1fr}.step:not(:last-child)::after{content:"\2193";right:auto;left:48%;top:auto;bottom:-24px}}
-.drv{border-top:5px solid #7b4dff}.dsp{border-top:5px solid #1d9a6c}.ops{border-top:5px solid #2b7be4}
-.hook{background:#fff2ec;border-left:5px solid #ff8a3d}
-.val{background:#e8f7f0;border-left:5px solid #1d9a6c}
+.drv{--c:var(--pink)}.dsp{--c:var(--teal)}.ops{--c:var(--yel)}
+.hook{--c:var(--org);background:color-mix(in srgb,var(--org) 14%,#1b1042)}
+.val{--c:var(--teal);background:color-mix(in srgb,var(--teal) 14%,#1b1042)}
 .hv{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;gap:6px}
-.hv .arr{font-size:30px;text-align:center;color:#7b4dff;font-weight:700}
+.hv .arr{font-size:30px;text-align:center;color:var(--yel);font-weight:700}
 @media(max-width:700px){.hv{grid-template-columns:1fr}.hv .arr{transform:rotate(90deg)}}
-.gap{background:#fffbe6;border-left:5px solid #e0b400}
-.note{font-size:12px;color:#5a6478;margin-top:18px}
+.gap{--c:var(--yel)}
+.note{font-size:12px;color:var(--muted);margin-top:22px}
 </style>
 </head>
 <body>
