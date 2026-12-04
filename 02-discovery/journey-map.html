@@ -5,35 +5,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diego · Future-state journey map</title>
 <style>
+:root{--bg:#1b1042;--fg:#fff;--muted:rgba(255,240,250,.82);--card:rgba(27,16,66,.72);--pink:#ff5e9c;--teal:#00c2b8;--yel:#ffe66d;--org:#ff8a3d;--ink:#2d1b69}
 *{box-sizing:border-box}
-body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f4f6fb;color:#1c2333}
-.wrap{max-width:1100px;margin:0 auto;padding:24px}
-h1{margin:0 0 4px;font-size:26px}
-.sub{color:#5a6478;margin:0 0 20px}
-h2{font-size:18px;margin:26px 0 12px;border-left:5px solid #7b4dff;padding-left:10px}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;color:var(--fg);line-height:1.5;min-height:100vh;
+ background:radial-gradient(ellipse 60% 45% at 50% -10%,rgba(255,138,61,.38),transparent 70%),radial-gradient(ellipse 55% 40% at 0% 100%,rgba(0,194,184,.2),transparent 65%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(255,94,156,.22),transparent 65%),linear-gradient(180deg,#2d1b69 0,#4b1d7a 45%,#1b1042 100%) fixed}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 24px 40px}
+h1,h2,h3,dt{text-transform:uppercase;font-style:italic;letter-spacing:.04em}
+h1{margin:0 0 6px;font-size:34px;line-height:1.1;font-weight:900;text-shadow:3px 3px 0 var(--pink),6px 6px 0 rgba(0,194,184,.6)}
+.sub{color:var(--muted);margin:0 0 20px}
+.sub b{color:var(--yel)}
+h2{font-size:18px;margin:30px 0 12px;font-weight:900;color:var(--yel);padding-left:12px;border-left:6px solid var(--pink)}
 .grid{display:grid;gap:14px}
-.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.card h3{margin:0 0 6px;font-size:15px}
-.small{font-size:13px;color:#5a6478}
-.before{background:#fff2ec;border-left:5px solid #ff8a3d}
-.line{display:flex;align-items:center;margin:6px 0 10px}
-.dot{width:34px;height:34px;border-radius:50%;background:#7b4dff;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
-.rail{flex:1;height:4px;background:#cdbfff}
-.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:2px solid var(--teal);border-radius:14px;padding:16px;box-shadow:3px 3px 0 color-mix(in srgb,var(--teal) 55%,#1b1042)}
+.card h3{margin:0 0 6px;font-size:15px;color:var(--teal)}
+.small{font-size:13px;color:var(--muted)}
+.small b{color:var(--yel)}
+.before{border-color:var(--org);box-shadow:3px 3px 0 color-mix(in srgb,var(--org) 55%,#1b1042);background:color-mix(in srgb,var(--org) 14%,#1b1042)}
+.before h3{color:var(--org);text-transform:none;font-size:17px}
+.line{display:flex;align-items:center;margin:6px 0 12px}
+.dot{width:36px;height:36px;border-radius:50%;background:var(--pink)!important;color:var(--ink);font-weight:900;display:flex;align-items:center;justify-content:center;flex:none;border:2px solid var(--ink)}
+.line div:nth-of-type(3){background:var(--org)!important}.line div:nth-of-type(5){background:var(--teal)!important}.line div:nth-of-type(7){background:var(--yel)!important}
+.rail{flex:1;height:4px;background:linear-gradient(90deg,var(--pink),var(--org));border-radius:2px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 @media(max-width:900px){.stages{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.stages{grid-template-columns:1fr}}
-.stage{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);border-top:5px solid #7b4dff;font-size:13px}
-.stage:nth-child(2){border-top-color:#ff8a3d}
-.stage:nth-child(3){border-top-color:#1d9a6c}
-.stage:nth-child(4){border-top-color:#2b7be4}
-.stage h3{margin:0 0 8px;font-size:15px}
-.stage dt{font-weight:700;margin-top:8px;color:#4b27b8;font-size:12px;text-transform:uppercase}
+.stage{--c:var(--pink);background:var(--card);border:2px solid var(--c);border-radius:14px;padding:14px;box-shadow:3px 3px 0 color-mix(in srgb,var(--c) 55%,#1b1042);font-size:13px}
+.stage:nth-child(2){--c:var(--org)}
+.stage:nth-child(3){--c:var(--teal)}
+.stage:nth-child(4){--c:var(--yel)}
+.stage h3{margin:0 0 8px;font-size:15px;color:var(--c)}
+.stage dt{font-weight:900;margin-top:8px;color:var(--c);font-size:11px}
 .stage dd{margin:2px 0 0}
-.stage .ab{background:#f0ebff;border-radius:6px;padding:6px 8px;margin-top:8px;font-weight:600}
-.adv{border-top:5px solid #1d9a6c}
-.adv .n{font-size:28px;font-weight:700;color:#1d9a6c}
-.note{font-size:12px;color:#5a6478;margin-top:18px}
+.stage .ab{background:color-mix(in srgb,var(--c) 16%,#1b1042);border:1px solid var(--c);border-radius:8px;padding:6px 8px;margin-top:8px;font-weight:700}
+.adv{border-color:var(--yel);box-shadow:3px 3px 0 color-mix(in srgb,var(--yel) 55%,#1b1042)}
+.adv h3{color:var(--yel)}
+.adv .n{font-size:30px;font-weight:900;font-style:italic;color:var(--pink);text-shadow:2px 2px 0 rgba(0,194,184,.6)}
+.note{font-size:12px;color:var(--muted);margin-top:22px}
 </style>
 </head>
 <body>
@@ -49,7 +57,7 @@ h2{font-size:18px;margin:26px 0 12px;border-left:5px solid #7b4dff;padding-left:
 </div>
 
 <h2>Future state: Action → Benefit</h2>
-<div class="line"><div class="dot">1</div><div class="rail"></div><div class="dot" style="background:#ff8a3d">2</div><div class="rail"></div><div class="dot" style="background:#1d9a6c">3</div><div class="rail"></div><div class="dot" style="background:#2b7be4">4</div></div>
+<div class="line"><div class="dot">1</div><div class="rail"></div><div class="dot">2</div><div class="rail"></div><div class="dot">3</div><div class="rail"></div><div class="dot">4</div></div>
 <div class="stages">
   <div class="stage">
     <h3>1 · Start of shift</h3>
