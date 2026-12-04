@@ -17,9 +17,10 @@ Interactive version: [open the roadmap](https://rage-cat.github.io/pm-final-proj
 ### NOW: Pilot (4 weeks, 3 accounts)
 - **B6 Driver Alert Notifications** (Quick Win): solves problems from both personas. It is the only item in the pilot.
 
-**Why B6 first:** it targets the 8-15 minute reassignment lag (BUG-2044), the one driver pain with a measurable baseline and a clear owner. The three-screen delivery confirmation is Diego's biggest pain, but there is no baseline for it yet, so it is the next bet once B6 has been read out: **One swipe to deliver** (BUG-2055, High; driver quote UXR-01: "I've started just texting my dispatcher instead"). B1 is not part of this pilot.
+**Why B6 first:** it targets the 8-15 minute reassignment lag (BUG-2044), the one driver pain with a measurable baseline and a clear owner. The three-screen delivery confirmation is Diego's biggest pain, but there is no baseline for it yet, so it is the next bet once B6 has been read out: **B+1 One Swipe to Deliver** (BUG-2055, High; driver quote UXR-01: "I've started just texting my dispatcher instead"). B1 is not part of this pilot.
 
 ### NEXT: GA Release (weeks 5-8)
+- **B+1 One Swipe to Deliver** (Quick Win): targets Diego's biggest pain, the three-screen delivery confirmation (BUG-2055, High). One swipe on the stop card replaces 3 taps on 3 screens, and the swipe is already shown in the prototype. First item in NEXT, built after the week 5 go/no-go.
 - **B1 One-Click Compliance Checklist** (Major Project): delivers the most for the frontline driver persona and is worth the higher effort. Scoped after the week 5 go/no-go, not built during the pilot.
 - **B5 Step Progress Indicator** (Quick Win): value for the frontline driver at a small amount of effort.
 - **B7 Contextual AI ETA Display** (Fill-In): low effort but still useful, and builds on something we already spent time and money on.
