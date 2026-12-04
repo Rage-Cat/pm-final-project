@@ -30,16 +30,16 @@
 Each bullet is Action → Benefit.
 
 1. **Start of shift:** Open the app → today's route is on the first screen, so no screenshots or paper needed.
-2. **On the road:** Receive a route-change alert → see what changed and tap once, so no WhatsApp or calls and no driving the wrong way on a stale route (B6, UXR-02).
-3. **At the doorstep:** Tap one big Delivered button on the stop card → done in seconds, hands full, no texting.
-4. **Next stop:** The next stop opens automatically → dispatch sees progress live, with no messages to read or re-key.
+2. **On the road:** Dispatch changes the route → the driver gets an alert within seconds instead of 8-15 minutes, so no stale route (B6, BUG-2044).
+3. **On the road:** See what changed and tap once to confirm → dispatch sees it was received, so no WhatsApp or calls and no driving the wrong way (B6, UXR-02).
+4. **Next stop:** The app follows the new route automatically → no paper or screenshots to re-check, and dispatch sees progress live. At the doorstep, one swipe to deliver comes next (B+1).
 
 ## Three competitive advantages over the manual workaround
 
-1. **Faster than a text.** One tap replaces opening a messaging app, typing and sending, so the app is no longer the slower choice.
-2. **One source of truth.** Dispatch sees delivery and route changes in the system, so nobody reads messages or re-keys records.
-3. **Works with hands full.** A large single action works at a doorstep in the rain, where menus and typing don't.
+1. **Faster than WhatsApp.** The app tells Diego about a route change within seconds, so he no longer waits 8-15 minutes or relies on a message from dispatch (B6).
+2. **One source of truth.** Dispatch sees that the driver received the change in the system, so nobody chases drivers on WhatsApp or calls (B6).
+3. **Works with hands full.** One tap to see what changed, and later one swipe to deliver, work at a doorstep in the rain where menus and typing don't (B6, then B+1).
 
-**Biggest opportunity gap:** drivers abandon the app at the delivery confirmation, the most frequent action of the day, because the workaround feels more familiar than the three screens in the way. This is the next bet after B6 (B+1 One Swipe to Deliver).
+**Biggest opportunity gap:** the app lags behind reality. Route changes take 8-15 minutes to reach drivers (BUG-2044), so dispatch runs the real system on WhatsApp and drivers drive the wrong way (B6). Drivers also abandon the app at delivery confirmation, the most frequent action of the day, because the workaround feels more familiar than the three screens in the way. That is the next bet after B6 (B+1 One Swipe to Deliver).
 
 **Evidence status:** the future-state steps are design proposals based on UXR-01, UXR-02, UXR-06, UXR-12, BUG-2044, BUG-2055 and BUG-2079. They have not been tested with drivers. Stage 2 is B6 (see `04-roadmap/prd-and-prototype.md`).

@@ -39,13 +39,13 @@ h2{font-size:18px;margin:26px 0 12px;border-left:5px solid #7b4dff;padding-left:
 <body>
 <div class="wrap">
 <h1>Diego · Future-state journey</h1>
-<p class="sub">RouteLogic Velocity · Strategy: <b>strip and accelerate</b> · Persona: frontline driver · Goal: confirm each delivery quickly and move on</p>
+<p class="sub">RouteLogic Velocity · Strategy: <b>strip and accelerate</b> · Persona: frontline driver · Goal: drive the right route, the first time, and move on</p>
 
 <h2>Today: the status quo to beat</h2>
 <div class="card before">
-  <h3>"I've started just texting my dispatcher instead." (UXR-01)</h3>
-  <p class="small"><b>Workarounds:</b> text messages to confirm deliveries (UXR-01) · paper manifests "just in case" (UXR-12) · morning route screenshots (UXR-06) · WhatsApp as dispatch's "real system" (UXR-02)<br>
-  <b>Why it persists:</b> three screens in the way (BUG-2055, BUG-2079), so the text feels more familiar, not necessarily faster.</p>
+  <h3>"I reassign a route and the driver doesn't see it for ten, fifteen minutes. By then they've driven the wrong way." (UXR-02)</h3>
+  <p class="small"><b>Workarounds:</b> WhatsApp as dispatch's "real system" (UXR-02) · paper manifests "just in case" (UXR-12) · morning route screenshots (UXR-06) · texting dispatch to confirm deliveries (UXR-01, next bet B+1)<br>
+  <b>Why it persists:</b> route changes take 8-15 minutes to reach the driver with no push alert (BUG-2044), so the app lags behind reality and dispatch's message feels more reliable.</p>
 </div>
 
 <h2>Future state: Action → Benefit</h2>
@@ -62,27 +62,27 @@ h2{font-size:18px;margin:26px 0 12px;border-left:5px solid #7b4dff;padding-left:
   </div>
   <div class="stage">
     <h3>2 · On the road</h3>
-    <div class="ab">Route changes → alert shows what changed, one tap.</div>
+    <div class="ab">Dispatch changes the route → driver gets an alert within seconds.</div>
     <dl>
-      <dt>User action</dt><dd>Taps the alert to acknowledge the new route.</dd>
-      <dt>Internal state</dt><dd>Confident the route is current.</dd>
+      <dt>User action</dt><dd>Sees the alert as soon as dispatch changes the route.</dd>
+      <dt>Internal state</dt><dd>Informed, not surprised.</dd>
       <dt>Pain addressed</dt><dd>8-15 min lag, WhatsApp and calls (BUG-2044, UXR-02). This is B6.</dd>
     </dl>
   </div>
   <div class="stage">
-    <h3>3 · At the doorstep</h3>
-    <div class="ab">Tap one big Delivered button → done, hands full.</div>
+    <h3>3 · On the road</h3>
+    <div class="ab">See what changed and tap once → dispatch sees it was received.</div>
     <dl>
-      <dt>User action</dt><dd>Hands over the package, taps Delivered on the stop card.</dd>
-      <dt>Internal state</dt><dd>Relieved, not fighting the app.</dd>
-      <dt>Pain addressed</dt><dd>Three screens and the text workaround (UXR-01, BUG-2055, BUG-2079).</dd>
+      <dt>User action</dt><dd>Reads what changed and taps once to confirm.</dd>
+      <dt>Internal state</dt><dd>Confident the route is current, trusts the app over WhatsApp.</dd>
+      <dt>Pain addressed</dt><dd>WhatsApp and calls, and driving the wrong way on a stale route (UXR-02). This is B6.</dd>
     </dl>
   </div>
   <div class="stage">
     <h3>4 · Next stop</h3>
-    <div class="ab">Next stop opens automatically → dispatch sees progress live.</div>
+    <div class="ab">The app follows the new route → dispatch sees progress live.</div>
     <dl>
-      <dt>User action</dt><dd>Drives on; the next stop is already showing.</dd>
+      <dt>User action</dt><dd>Drives on; the new next stop is already showing. At the doorstep, one swipe to deliver comes next (B+1).</dd>
       <dt>Internal state</dt><dd>In flow, trusts the app.</dd>
       <dt>Pain addressed</dt><dd>Dispatcher reading messages and re-keying records (unverified).</dd>
     </dl>
@@ -91,15 +91,15 @@ h2{font-size:18px;margin:26px 0 12px;border-left:5px solid #7b4dff;padding-left:
 
 <h2>Three advantages over the workaround</h2>
 <div class="grid g3">
-  <div class="card adv"><div class="n">1</div><h3>Faster than a text</h3><p class="small">One tap replaces opening a messaging app, typing and sending.</p></div>
-  <div class="card adv"><div class="n">2</div><h3>One source of truth</h3><p class="small">Dispatch sees delivery and route changes in the system, with no messages to read or re-key.</p></div>
-  <div class="card adv"><div class="n">3</div><h3>Works with hands full</h3><p class="small">A large single action works at a doorstep in the rain, where menus and typing don't.</p></div>
+  <div class="card adv"><div class="n">1</div><h3>Faster than WhatsApp</h3><p class="small">The app shows a route change within seconds, not 8-15 minutes (B6).</p></div>
+  <div class="card adv"><div class="n">2</div><h3>One source of truth</h3><p class="small">Dispatch sees that the driver received the change, with no chasing on WhatsApp or calls (B6).</p></div>
+  <div class="card adv"><div class="n">3</div><h3>Works with hands full</h3><p class="small">One tap to see what changed, and later one swipe to deliver (B+1), work in the rain where menus and typing don't.</p></div>
 </div>
 
 <h2>Biggest opportunity gap</h2>
-<div class="card"><b>The delivery confirmation.</b> It is the most frequent action of the day, and it is where drivers leave the app for a text because the workaround feels more familiar than three screens.</div>
+<div class="card"><b>The stale route.</b> Route changes take 8-15 minutes to reach drivers (BUG-2044), so dispatch runs the real system on WhatsApp (B6). Next is the delivery confirmation, where drivers leave the app for a text because it feels more familiar than three screens (B+1 One Swipe to Deliver).</div>
 
-<p class="note">Stages are design proposals based on UXR-01, UXR-02, UXR-06, UXR-12, BUG-2044, BUG-2055 and BUG-2079. Not yet tested with drivers. Stage 2 is the B6 feature (see 04-roadmap).</p>
+<p class="note">Stages are design proposals based on UXR-01, UXR-02, UXR-06, UXR-12, BUG-2044, BUG-2055 and BUG-2079. Not yet tested with drivers. Stages 2 and 3 are the B6 feature (see 04-roadmap).</p>
 </div>
 </body>
 </html>
