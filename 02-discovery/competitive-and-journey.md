@@ -30,9 +30,9 @@
 Each bullet is Action → Benefit.
 
 1. **Start of shift:** Open the app → today's route is on the first screen, so no screenshots or paper needed.
-2. **On the road:** Receive a route-change alert → see what changed and tap once, so no WhatsApp or calls and no driving the wrong way on a stale route (B6, UXR-02).
-3. **At the doorstep:** Tap one big Delivered button on the stop card → done in seconds, hands full, no texting (next bet, B+1).
-4. **Next stop:** The next stop opens automatically → dispatch sees progress live, with no messages to read or re-key.
+2. **On the road:** Dispatch changes the route → the driver gets an alert within seconds instead of 8-15 minutes, so no stale route (B6, BUG-2044).
+3. **On the road:** See what changed and tap once to confirm → dispatch sees it was received, so no WhatsApp or calls and no driving the wrong way (B6, UXR-02).
+4. **Next stop:** The app follows the new route automatically → no paper or screenshots to re-check, and dispatch sees progress live. At the doorstep, one swipe to deliver comes next (B+1).
 
 ## Three competitive advantages over the manual workaround
 
