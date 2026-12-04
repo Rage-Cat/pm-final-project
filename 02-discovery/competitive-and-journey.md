@@ -8,7 +8,7 @@
 
 - **Role, who are you solving for?:** Diego, the frontline driver.
 - **Goal, what is this user ultimately trying to achieve?:** Confirm each delivery quickly and move on to the next stop without fighting the app.
-- **Friction, the main barrier (moment of misery) stopping them:** "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead." Core actions are buried under accumulated features (BUG-2055, BUG-2079), so he abandons the app for a text message.
+- **Friction, the main barrier (moment of misery) stopping them:** Route changes take 8-15 minutes to reach Diego (BUG-2044), so he keeps driving a stale route while dispatch chases him on WhatsApp. On top of that, core actions are buried under accumulated features (BUG-2055, BUG-2079): "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead." (next bet, B+1)
 - **External tools the user is forced to use:**
   - **Evidenced:** SMS/text messages to his dispatcher in place of marking stops delivered in the app (UXR-01).
   - **Adjacent behaviors from the same driver population:** paper manifests carried "just in case" (UXR-12), morning route screenshots (UXR-06), and a WhatsApp group as the "real system" on the dispatch side (UXR-02).
@@ -19,10 +19,10 @@
   3. Types or dictates a message to the dispatcher identifying the stop and confirming delivery.
   4. Sends it and moves to the next stop.
   5. The dispatcher must read the message and update the record, or leave it unrecorded (unverified; the data doesn't say which).
-- **Core frustration, where the process feels most "broken":** The user has to dig into menus to find what he needs to do, so he uses an external system which isn't necessarily faster but feels more familiar.
+- **Core frustration, where the process feels most "broken":** The app lags behind reality: route changes reach Diego minutes late, so he trusts dispatch's WhatsApp more than the app (B6). The user also has to dig into menus to find what he needs to do, so he uses an external system which isn't necessarily faster but feels more familiar (B+1).
 - **The evidence, a quote or behavior from the research:**
-  - Driver, on delivery confirmation (UXR-01, BUG-2055): "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead."
-  - Fleet dispatcher, on route changes (UXR-02, BUG-2044): "I reassign a route and the driver doesn't see it for ten, fifteen minutes. By then they've driven the wrong way. We keep a WhatsApp group as the real system."
+  - Fleet dispatcher, on route changes (UXR-02, BUG-2044, B6): "I reassign a route and the driver doesn't see it for ten, fifteen minutes. By then they've driven the wrong way. We keep a WhatsApp group as the real system."
+  - Driver, on delivery confirmation (UXR-01, BUG-2055, next bet B+1): "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead."
 - **Journey map, a shareable link or the map file you committed:** [journey map](https://rage-cat.github.io/pm-final-project/02-discovery/journey-map.html)
 
 ## Future-state journey (Strategy: strip and accelerate)
