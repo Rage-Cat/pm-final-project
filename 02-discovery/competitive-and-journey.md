@@ -7,7 +7,7 @@
 ## Responses
 
 - **Role, who are you solving for?:** Diego, the frontline driver.
-- **Goal, what is this user ultimately trying to achieve?:** Confirm each delivery quickly and move on to the next stop without fighting the app.
+- **Goal, what is this user ultimately trying to achieve?:** Drive the right route, the first time, and move on to the next stop without fighting the app.
 - **Friction, the main barrier (moment of misery) stopping them:** Route changes take 8-15 minutes to reach Diego (BUG-2044), so he keeps driving a stale route while dispatch chases him on WhatsApp. On top of that, core actions are buried under accumulated features (BUG-2055, BUG-2079): "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead." (next bet, B+1)
 - **External tools the user is forced to use:**
   - **Evidenced:** SMS/text messages to his dispatcher in place of marking stops delivered in the app (UXR-01).
