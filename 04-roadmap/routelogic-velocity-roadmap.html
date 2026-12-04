@@ -5,39 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RouteLogic Velocity · Roadmap</title>
 <style>
-  :root { --bg:#f4f6fa; --ink:#1b2430; --muted:#5b6675; --card:#fff; --line:#dde3ec; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:Segoe UI, system-ui, sans-serif; background:var(--bg); color:var(--ink); }
-  header { background:#0b2545; color:#fff; padding:24px 32px; }
-  header h1 { margin:0 0 4px; font-size:26px; }
-  header p { margin:0; color:#b9c7dd; font-size:14px; }
-  main { padding:24px 32px 40px; max-width:1200px; margin:0 auto; }
-  .legend { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; font-size:13px; color:var(--muted); align-items:center; }
-  .lanes { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-  @media (max-width:900px){ .lanes{ grid-template-columns:1fr; } }
-  .lane { background:#e9edf4; border-radius:12px; padding:14px; }
-  .lane h2 { margin:0; font-size:16px; letter-spacing:.06em; }
-  .lane .sub { margin:2px 0 12px; font-size:13px; color:var(--muted); }
-  .lane.now { border-top:4px solid #1a9f5c; }
-  .lane.next { border-top:4px solid #e0a100; }
-  .lane.later { border-top:4px solid #6b7a90; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px; cursor:pointer; }
-  .card:hover { box-shadow:0 2px 8px rgba(0,0,0,.1); }
-  .card .top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
-  .card h3 { margin:0; font-size:15px; }
-  .id { color:var(--muted); font-weight:600; margin-right:4px; }
-  .badge { font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap; color:#fff; }
-  .qw { background:#1a9f5c; } .mp { background:#2f6fdb; } .fi { background:#8a6bd6; } .ts { background:#c94a4a; }
-  .rationale { margin:8px 0 0; font-size:13px; color:var(--muted); display:none; }
-  .card.open .rationale { display:block; }
-  .hint { font-size:12px; color:var(--muted); margin:6px 0 0; }
-  .cut { margin-top:28px; }
-  .cut h2 { font-size:16px; margin:0 0 10px; }
-  .cut .card { border-style:dashed; background:#fafbfd; }
-  .cut .card h3 { text-decoration:line-through; text-decoration-color:#c94a4a; }
-  .cutgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px; }
-  .cutgrid .card { margin:0; }
-  .toggle { font-size:13px; padding:6px 12px; border:1px solid var(--line); background:#fff; border-radius:8px; cursor:pointer; }
+:root{--bg:#1b1042;--fg:#fff;--muted:rgba(255,240,250,.82);--card:rgba(27,16,66,.72);--pink:#ff5e9c;--teal:#00c2b8;--yel:#ffe66d;--org:#ff8a3d;--ink:#2d1b69}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;color:var(--fg);line-height:1.5;min-height:100vh;
+ background:radial-gradient(ellipse 60% 45% at 50% -10%,rgba(255,138,61,.38),transparent 70%),radial-gradient(ellipse 55% 40% at 0% 100%,rgba(0,194,184,.2),transparent 65%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(255,94,156,.22),transparent 65%),linear-gradient(180deg,#2d1b69 0,#4b1d7a 45%,#1b1042 100%) fixed}
+h1,h2,h3{text-transform:uppercase;font-style:italic;letter-spacing:.04em}
+h1{font-weight:900;text-shadow:3px 3px 0 var(--pink),6px 6px 0 rgba(0,194,184,.6)}
+header{padding:24px 32px 8px}
+header h1{margin:0 0 4px;font-size:30px}
+header p{margin:0;color:var(--muted);font-size:14px}
+main{padding:16px 32px 40px;max-width:1200px;margin:0 auto}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;font-size:13px;color:var(--muted);align-items:center}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:900px){.lanes{grid-template-columns:1fr}}
+.lane{--c:var(--teal);background:rgba(27,16,66,.45);border:2px solid var(--c);border-radius:14px;padding:14px;box-shadow:3px 3px 0 color-mix(in srgb,var(--c) 55%,#1b1042)}
+.lane h2{margin:0;font-size:18px;font-weight:900;color:var(--c)}
+.lane .sub{margin:2px 0 12px;font-size:13px;color:var(--muted)}
+.lane.now{--c:var(--teal)}.lane.next{--c:var(--yel)}.lane.later{--c:var(--pink)}
+.card{background:var(--card);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.card:hover{border-color:var(--pink);box-shadow:3px 3px 0 rgba(255,94,156,.5)}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card h3{margin:0;font-size:15px;text-transform:none;font-style:normal;letter-spacing:0}
+.id{color:var(--yel);font-weight:900;margin-right:6px}
+.badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;color:var(--ink);border:2px solid var(--ink)}
+.qw{background:var(--teal)}.mp{background:var(--yel)}.fi{background:var(--org)}.ts{background:var(--pink)}
+.rationale{margin:8px 0 0;font-size:13px;color:var(--muted);display:none}
+.card.open .rationale{display:block}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.cut{margin-top:28px}
+.cut h2{font-size:18px;margin:0 0 10px;font-weight:900;color:var(--yel);padding-left:12px;border-left:6px solid var(--pink)}
+.cut .card{border-style:dashed;background:rgba(27,16,66,.5)}
+.cut .card h3{text-decoration:line-through;text-decoration-color:var(--pink)}
+.cutgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.cutgrid .card{margin:0}
+.toggle{font-size:13px;font-weight:800;padding:6px 14px;border:2px solid var(--ink);background:linear-gradient(180deg,var(--yel),var(--org));color:var(--ink);border-radius:10px;cursor:pointer;box-shadow:3px 3px 0 var(--pink)}
 </style>
 </head>
 <body>
