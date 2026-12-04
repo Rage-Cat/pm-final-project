@@ -33,7 +33,7 @@ Reliability gaps hit drivers at the moments they can least afford them, such as 
 Information moves too slowly between dispatch and the field in both directions. Dispatchers can't rely on the board, and drivers act on outdated instructions. Teams run parallel communication channels outside the product as a result.
 
 
-- **Critical:** Route reassignments take 8–15 minutes to reach drivers, with no push notification. Drivers follow stale routes.
+- **Critical (BUG-2044):** Route reassignments take 8–15 minutes to reach drivers, with no push notification. Drivers follow stale routes.
 - **Medium:** Driver status updates lag 20–60 minutes on the dispatcher dashboard. Completed stops show as "in progress," so the board can't be trusted.
 
 
@@ -43,7 +43,7 @@ Information moves too slowly between dispatch and the field in both directions. 
 Feature accretion has buried the highest-frequency actions. Drivers consistently rank speed of core actions above new functionality. Enterprise buyers describe the product as over-built for frontline use, and a leaner competitor is being evaluated.
 
 
-- **High:** "Mark delivered" takes three taps across three screens, and drivers bypass it by texting dispatchers. This is the top frontline complaint.
+- **High (BUG-2055):** "Mark delivered" takes three taps across three screens, and drivers bypass it by texting dispatchers. This is the top frontline complaint.
 - **Medium:** Start Route and Mark Delivered sit 2–3 levels deep, with no configurable home screen. Each update adds UI without removing any.
 - **Medium (recurring):** Navigation is complex enough that new drivers can't onboard in a day. Basic functions such as "report failed delivery" are hard to find.
 

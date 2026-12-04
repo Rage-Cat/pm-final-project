@@ -14,7 +14,7 @@ Based on driver interviews (UXR-01: drivers text dispatch instead of using the a
 
 | Field | Answer |
 |---|---|
-| Qualitative evidence | "To mark a stop delivered I tap through three screens... I've started just texting my dispatcher instead." (UXR-01); WhatsApp group as the "real system" (UXR-02) |
+| Qualitative evidence | "To mark a stop delivered I tap through three screens... I've started just texting my dispatcher instead." (UXR-01); fleet dispatcher: "I reassign a route and the driver doesn't see it for ten, fifteen minutes. By then they've driven the wrong way. We keep a WhatsApp group as the real system." (UXR-02) |
 | Quantitative evidence | Drivers: Live Dispatch Board 88% adoption, CSAT 4.3; Compliance CSAT 2.8; 31 min/day lost to workarounds (was ~9); coordinator NPS -12 (was +18); reassignment lag 8-15 min (BUG-2044) |
 | Persona | Diego, frontline driver: wants to confirm each delivery and move on without fighting the app; friction is that the app lags behind reality, so he uses texts and paper |
 | Problem | Drivers learn about route changes minutes late, and from dispatch's WhatsApp/calls, not the app |
